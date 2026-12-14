@@ -147,6 +147,91 @@ h1 span.landed:hover{animation:wiggle .5s}
 @keyframes pulse{50%{transform:scale(1.4)}}
 .btn.primary::after{content:"";display:inline-block;width:0;height:0;margin-left:10px;border-block:6px solid transparent;border-left:9px solid currentColor;animation:nudge 1.1s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(5px)}}
+
+/* pipeline */
+#pipeline{padding-top:0}
+.pipe-intro{margin:-16px 0 28px;color:var(--soft)}
+.factory{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--teal);padding:28px}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 20px}
+.belt{position:absolute;left:12.5%;right:12.5%;top:54px;height:16px;border-block:3px solid var(--ink);background:repeating-linear-gradient(115deg,var(--ink) 0 6px,transparent 6px 18px);background-size:39.72px 100%;animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:39.72px 0}}
+.station{position:relative;z-index:1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;color:var(--ink);font:700 16px var(--body)}
+.station i{width:88px;height:88px;border-radius:20px;border:3px solid #1F2647;background:var(--c);box-shadow:0 6px 0 #1F2647;position:relative}
+.station i::before{content:"";position:absolute;inset:22px;border-radius:50%;background:repeating-conic-gradient(#FFF7E3 0 30deg,#1F2647 30deg 60deg);animation:spin 5s linear infinite}
+.station.hit i{animation:chomp .4s}
+.station.hit i::before{animation-duration:.6s}
+@keyframes chomp{40%{transform:scale(1.18,.86)}70%{transform:scale(.92,1.1)}}
+.parcel{position:absolute;z-index:2;left:12.5%;top:52px;width:20px;height:20px;margin:-0px 0 0 -10px;border:3px solid #1F2647;border-radius:5px;pointer-events:none}
+.pipe-bar{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-top:2px dashed var(--ink);padding-top:22px}
+#pipe-info{flex:1;min-width:220px}
+.score{font:26px var(--term)}
+.score b{display:inline-block;min-width:2ch}
+@media(max-width:600px){
+  .track{grid-template-columns:1fr;gap:30px}
+  .station{justify-self:start;flex-direction:row;gap:18px}
+  .belt{left:36px;right:auto;top:54px;bottom:64px;height:auto;width:16px;border-block:0;border-inline:3px solid var(--ink);background:repeating-linear-gradient(25deg,var(--ink) 0 6px,transparent 6px 18px);animation:none}
+  .parcel{left:44px}
+}
+
+/* knowledge graph */
+#graph{padding-top:0}
+.asks{display:flex;flex-wrap:wrap;gap:10px}
+.asks button{font:700 14px var(--body);background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:6px 14px}
+.asks button:hover{background:var(--mustard);color:#1F2647}
+#kg{display:block;width:100%;height:auto;user-select:none}
+#kg line{stroke:var(--ink);stroke-width:2;opacity:.35;transition:opacity .3s}
+#kg line.on{stroke:var(--tomato);stroke-width:4;opacity:1;stroke-dasharray:8 6;animation:flow .6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+#kg g{transition:opacity .3s;touch-action:none}
+#kg circle.node{stroke:#1F2647;stroke-width:3}
+#kg text{font:700 15px var(--body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#kg.focus g:not(.on){opacity:.25}
+#kg.focus line:not(.on){opacity:.08}
+#kg g.on circle.node{animation:chomp .5s;transform-box:fill-box;transform-origin:center}
+#kg g:focus-visible circle{stroke:var(--teal);stroke-width:6}
+.signal{fill:#FFF7E3;stroke:#E0532F;stroke-width:4;pointer-events:none}
+.legend{display:flex;gap:18px;margin-top:12px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px}
+
+/* lab */
+#lab{padding-top:0}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.lab .factory{min-width:0}
+.lab h3{font-size:25px;margin-bottom:6px}
+.lab p{margin-bottom:14px}
+.lab h4{display:flex;justify-content:space-between;font-size:15px}
+.lab h4 span{font:22px var(--term)}
+.lab canvas{display:block;width:100%;max-width:360px;height:auto;margin:0 auto 14px;border:3px solid #1F2647;border-radius:14px;background:#10271F}
+#nn{touch-action:manipulation}
+@media(max-width:860px){.lab{grid-template-columns:1fr}.lab .factory{padding:20px}}
+
+/* Byte the robot */
+#bot{position:fixed;right:14px;bottom:10px;z-index:30;width:96px;pointer-events:none}
+#bot button{pointer-events:auto}
+#bot-body{display:block;width:100%;background:none;border:0;animation:bob 3s ease-in-out infinite}
+#bot-body svg{display:block;width:100%;overflow:visible;transition:transform .25s}
+#bot.rolling svg{transform:rotate(-8deg)}
+#bot.rolling .wheel{animation:spin .4s linear infinite}
+.wheel{transform-box:fill-box;transform-origin:center}
+.antenna{transform-origin:50px 22px;animation:sway 2.4s ease-in-out infinite}
+.bulb{animation:blink-bulb 1.2s steps(2) infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.arm.right{transform-origin:74px 74px}
+#bot.wave .arm.right{animation:wave .5s 3}
+#bot.dance #bot-body{animation:dance .7s 2}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes blink-bulb{50%{fill:#F0AE2E}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{50%{transform:rotate(-95deg)}}
+@keyframes dance{25%{transform:translateY(-22px) rotate(-18deg)}75%{transform:translateY(-10px) rotate(18deg)}}
+#bot-say{position:absolute;right:30px;bottom:calc(100% + 6px);width:max-content;max-width:220px;background:#FFF7E3;color:#1F2647;border:2px solid #1F2647;border-radius:14px 14px 2px 14px;box-shadow:4px 4px 0 #1F2647;padding:9px 13px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom right;transition:.25s}
+#bot.talking #bot-say{opacity:1;transform:none}
+#bot-toggle{position:absolute;right:-4px;top:4px;width:24px;height:24px;border-radius:50%;border:2px solid #1F2647;background:#FFF7E3;color:#1F2647;font:700 14px/1 var(--body)}
+#bot.tucked{width:52px}
+#bot.tucked #bot-say{display:none}
+footer{padding-bottom:130px}
+@media(max-width:860px){#bot{width:64px;right:8px}#bot.tucked{width:36px}#bot-say{right:16px;max-width:190px;font-size:13px}}
 @media(min-width:861px){#side-a{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
   .hero-grid,.split,.postcard{grid-template-columns:1fr}
@@ -226,6 +311,75 @@ Try: help</div>
         <button type="button" data-c="stack">stack</button>
         <button type="button" data-c="projects">projects</button>
         <button type="button" data-c="hire">hire</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <h2>Watch my pipeline run</h2>
+    <p class="pipe-intro">Send a parcel of data through, or point at a machine to see what's inside.</p>
+    <div class="factory">
+      <div class="track" id="track">
+        <div class="belt" aria-hidden="true"></div>
+        <button type="button" class="station" style="--c:#F0AE2E" data-t="Ingest: Kafka streams and CSV loads bring the data in."><i aria-hidden="true"></i>Ingest</button>
+        <button type="button" class="station" style="--c:#EC8231" data-t="Transform: Airflow and dbt clean and model it."><i aria-hidden="true"></i>Transform</button>
+        <button type="button" class="station" style="--c:#E0532F" data-t="Think: PyTorch models, LLMs and LangGraph agents go to work."><i aria-hidden="true"></i>Think</button>
+        <button type="button" class="station" style="--c:#4FA8A0" data-t="Serve: FastAPI and dashboards deliver the answer."><i aria-hidden="true"></i>Serve</button>
+      </div>
+      <div class="pipe-bar">
+        <button type="button" class="btn primary" id="send">Send data</button>
+        <p id="pipe-info">The belt is warming up.</p>
+        <p class="score">Delivered <b id="count">0</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="graph">
+  <div class="wrap">
+    <h2>Ask my knowledge graph</h2>
+    <p class="pipe-intro">Click a node to see what it connects to. You can drag them around too.</p>
+    <div class="factory">
+      <div class="asks" id="asks"></div>
+      <svg id="kg" role="group" aria-label="Knowledge graph linking Panth, his projects and his tools"></svg>
+      <div class="pipe-bar">
+        <p id="kg-answer" aria-live="polite">Pick a question or a node.</p>
+      </div>
+      <p class="legend"><span style="--c:#E0532F">Person</span><span style="--c:#F0AE2E">Project</span><span style="--c:#4FA8A0">Tool</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <h2>The lab</h2>
+    <p class="pipe-intro">Two small experiments, running live in your browser.</p>
+    <div class="lab">
+      <div class="factory">
+        <h3>Teach a neural net</h3>
+        <p>Click the board to drop dots, and watch it learn where each colour belongs.</p>
+        <canvas id="nn" width="360" height="360" aria-label="Neural network decision boundary. Use the buttons below to load data."></canvas>
+        <div class="asks">
+          <button type="button" id="ink" aria-live="polite">Dropping: red</button>
+          <button type="button" data-set="circle">Circle</button>
+          <button type="button" data-set="xor">XOR</button>
+          <button type="button" data-set="spiral">Spiral</button>
+          <button type="button" data-set="clear">Clear</button>
+          <button type="button" id="train">Pause</button>
+        </div>
+        <p class="score" id="nn-score"></p>
+      </div>
+      <div class="factory">
+        <h3>Sorting race</h3>
+        <p>Same shuffled bars, two algorithms. One compares far less than the other.</p>
+        <h4>Bubble sort <span id="n-bubble">0</span></h4>
+        <canvas class="bars" id="bubble" width="360" height="130" aria-hidden="true"></canvas>
+        <h4>Quicksort <span id="n-quick">0</span></h4>
+        <canvas class="bars" id="quick" width="360" height="130" aria-hidden="true"></canvas>
+        <div class="asks"><button type="button" id="race">Start the race</button></div>
+        <p class="score" id="race-score" aria-live="polite">Ready.</p>
       </div>
     </div>
   </div>
@@ -322,6 +476,24 @@ Try: help</div>
 <footer>
   <div class="wrap">© 2026 Panth Patel. Made with curiosity and four stripes. <a href="#top">Back to top</a></div>
 </footer>
+
+<div id="bot">
+  <p id="bot-say"></p>
+  <button type="button" id="bot-body" aria-label="Byte the robot. Press to hear something.">
+    <svg viewBox="0 0 100 122" aria-hidden="true">
+      <g class="antenna"><path d="M50 22V8" stroke="#1F2647" stroke-width="4"/><circle class="bulb" cx="50" cy="7" r="6" fill="#E0532F" stroke="#1F2647" stroke-width="3"/></g>
+      <rect x="18" y="20" width="64" height="46" rx="14" fill="#F0AE2E" stroke="#1F2647" stroke-width="4"/>
+      <rect x="26" y="28" width="48" height="30" rx="9" fill="#10271F"/>
+      <g id="eyes" fill="#9CF5B5"><rect class="eye" x="35" y="36" width="9" height="11" rx="4"/><rect class="eye" x="56" y="36" width="9" height="11" rx="4"/></g>
+      <path class="arm left" d="M26 74q-16 4-15 20" fill="none" stroke="#1F2647" stroke-width="6" stroke-linecap="round"/>
+      <path class="arm right" d="M74 74q16 4 15 20" fill="none" stroke="#1F2647" stroke-width="6" stroke-linecap="round"/>
+      <rect x="27" y="68" width="46" height="32" rx="9" fill="#4FA8A0" stroke="#1F2647" stroke-width="4"/>
+      <circle cx="40" cy="80" r="4" fill="#FFF7E3"/><circle cx="52" cy="80" r="4" fill="#E0532F"/><path d="M37 91h26" stroke="#1F2647" stroke-width="3"/>
+      <g class="wheel"><circle cx="50" cy="107" r="12" fill="#1F2647" stroke="#FFF7E3" stroke-width="2"/><path d="M50 98v18M41 107h18" stroke="#FFF7E3" stroke-width="3"/></g>
+    </svg>
+  </button>
+  <button type="button" id="bot-toggle" aria-label="Tuck the robot away">×</button>
+</div>
 
 <script>
 const SKILLS = [
@@ -498,6 +670,308 @@ if(!calm){
     for(let i=0;i<14;i++){ const a = i/14*Math.PI*2; add({x:e.clientX, y:e.clientY, vx:Math.cos(a)*4, vy:Math.sin(a)*4, s:10, life:1, c:hues[i%4]}); }
   });
 }
+
+/* pipeline */
+const track = document.getElementById('track'), info = document.getElementById('pipe-info');
+const stations = [...track.querySelectorAll('.station')];
+let delivered = 0, flying = 0, shade = 0, watching = false;
+stations.forEach(st => ['pointerenter','focus','click'].forEach(ev => st.addEventListener(ev, () => info.textContent = st.dataset.t)));
+function hit(st){ st.classList.remove('hit'); void st.offsetWidth; st.classList.add('hit'); }
+function send(){
+  if(flying >= 8) return;
+  flying++;
+  const p = document.createElement('span');
+  p.className = 'parcel';
+  p.style.background = ['#FFF7E3','#F0AE2E','#4FA8A0','#E0532F'][shade++ % 4];
+  track.append(p);
+  const vertical = matchMedia('(max-width:600px)').matches;
+  const box = track.getBoundingClientRect();
+  const pts = stations.map(st => { const r = st.querySelector('i').getBoundingClientRect(); return [r.left + r.width/2 - box.left, r.top + r.height/2 - box.top]; });
+  const start = performance.now(), leg = 900;
+  let last = -1;
+  (function step(now){
+    const t = Math.max(0, now - start) / leg, i = Math.min(3, Math.floor(t));
+    if(i !== last){ last = i; hit(stations[i]); }
+    const a = pts[i], b = pts[Math.min(3,i+1)], f = Math.min(1, t - i);
+    const x = a[0] + (b[0]-a[0])*f, y = a[1] + (b[1]-a[1])*f;
+    const hop = calm || vertical ? 0 : Math.sin(f*Math.PI)*26;
+    p.style.left = x + 'px';
+    p.style.top = (y - 10 - hop) + 'px';
+    p.style.transform = `rotate(${calm ? 0 : t*180}deg)`;
+    if(t < 3) return requestAnimationFrame(step);
+    p.remove(); flying--;
+    document.getElementById('count').textContent = ++delivered;
+    info.textContent = 'Answer served. Send another one.';
+  })(start);
+}
+document.getElementById('send').onclick = send;
+if('IntersectionObserver' in window) new IntersectionObserver(es => watching = es[0].isIntersecting).observe(track);
+if(!calm) setInterval(() => { if(watching && !document.hidden && !flying) send(); }, 1200);
+
+/* knowledge graph */
+(() => {
+  const svg = document.getElementById('kg'), answer = document.getElementById('kg-answer');
+  // id, label, type, wide x/y, narrow x/y
+  const N = [
+    ['me','Panth','person',500,260, 200,340],
+    ['hmi','Automotive HMI','project',300,130, 110,200],
+    ['cad','CAD Recognition','project',700,130, 290,200],
+    ['eval','LLM Evaluation','project',760,330, 310,450],
+    ['ft','Fine-Tuning','project',520,430, 200,540],
+    ['rag','RAG Orchestrator','project',250,350, 90,450],
+    ['lg','LangGraph','tool',90,230, 60,330],
+    ['api','FastAPI','tool',500,55, 200,80],
+    ['pt','PyTorch','tool',900,220, 340,330],
+    ['hf','Hugging Face','tool',800,455, 320,620],
+    ['lora','PEFT / LoRA','tool',300,465, 120,650],
+    ['dock','Docker','tool',90,440, 60,560]
+  ];
+  const E = 'me-hmi me-cad me-eval me-ft me-rag hmi-lg hmi-api cad-pt cad-api eval-pt eval-hf ft-pt ft-hf ft-lora rag-lg rag-api rag-dock'.split(' ').map(e => e.split('-'));
+  const COL = {person:'#E0532F', project:'#F0AE2E', tool:'#4FA8A0'}, R = {person:36, project:24, tool:18};
+  const make = (tag, attrs, parent=svg) => { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); for(const k in attrs) el.setAttribute(k, attrs[k]); parent.append(el); return el; };
+  const nodes = {}, narrow = matchMedia('(max-width:600px)');
+  const lines = E.map(([a,b]) => ({a,b,el:make('line',{})}));
+  let drag = null, timers = [], run = 0, visible = false;
+
+  N.forEach(([id,label,type,wx,wy,nx,ny], i) => {
+    const g = make('g', {tabindex:0, role:'button', 'aria-label':label});
+    make('circle', {class:'node', r:R[type], fill:COL[type]}, g);
+    make('text', {y:R[type]+20}, g).textContent = label;
+    nodes[id] = {id,label,type,g,wx,wy,nx,ny,i,x:0,y:0};
+    g.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ask(id); } });
+    g.addEventListener('click', () => { if(!nodes[id].moved) ask(id); });
+    g.addEventListener('pointerdown', e => { drag = {n:nodes[id], sx:e.clientX, sy:e.clientY}; nodes[id].moved = false; });
+  });
+  addEventListener('pointermove', e => {
+    if(!drag) return;
+    if(Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy) > 6) drag.n.moved = true;
+    if(!drag.n.moved) return;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    const vb = svg.viewBox.baseVal;
+    drag.n.x = Math.max(40, Math.min(vb.width-40, p.x));
+    drag.n.y = Math.max(40, Math.min(vb.height-40, p.y));
+    paint(performance.now());
+  });
+  ['pointerup','pointercancel'].forEach(ev => addEventListener(ev, () => drag = null));
+
+  function layout(){
+    const small = narrow.matches;
+    svg.setAttribute('viewBox', small ? '0 0 400 700' : '0 0 1000 510');
+    Object.values(nodes).forEach(n => { n.x = small ? n.nx : n.wx; n.y = small ? n.ny : n.wy; });
+    paint(0);
+  }
+  function pos(n, t){
+    const still = calm || (drag && drag.n === n);
+    return [n.x + (still ? 0 : Math.sin(t/1400 + n.i*2)*6), n.y + (still ? 0 : Math.cos(t/1700 + n.i)*6)];
+  }
+  function paint(t){
+    Object.values(nodes).forEach(n => { [n.px,n.py] = pos(n,t); n.g.setAttribute('transform', `translate(${n.px} ${n.py})`); });
+    lines.forEach(l => { const a = nodes[l.a], b = nodes[l.b]; l.el.setAttribute('x1',a.px); l.el.setAttribute('y1',a.py); l.el.setAttribute('x2',b.px); l.el.setAttribute('y2',b.py); });
+  }
+  function signal(from, to){
+    if(calm) return;
+    const dot = make('circle', {class:'signal', r:8}), start = performance.now(), mine = run;
+    (function step(now){
+      const f = Math.max(0, Math.min(1, (now-start)/650));
+      if(f >= 1 || mine !== run) return dot.remove();
+      dot.setAttribute('cx', from.px + (to.px-from.px)*f);
+      dot.setAttribute('cy', from.py + (to.py-from.py)*f);
+      requestAnimationFrame(step);
+    })(start);
+  }
+  function light(ids, edges){
+    ids.forEach(id => nodes[id].g.classList.add('on'));
+    edges.forEach(l => l.el.classList.add('on'));
+  }
+  function ask(id){
+    run++; timers.forEach(clearTimeout); timers = [];
+    lines.forEach(l => l.el.classList.remove('on'));
+    Object.values(nodes).forEach(n => n.g.classList.remove('on'));
+    svg.classList.add('focus');
+    const n = nodes[id];
+    const hop1 = lines.filter(l => l.a === id || l.b === id);
+    const near = hop1.map(l => l.a === id ? l.b : l.a);
+    light([id, ...near], hop1);
+    near.forEach(o => signal(n, nodes[o]));
+    const names = near.filter(o => o !== 'me').map(o => nodes[o].label).join(', ');
+    answer.textContent = n.type === 'tool' ? `${n.label} is used in: ${names}.`
+      : n.type === 'project' ? `${n.label} is built with: ${names}.`
+      : `Panth built: ${names}.`;
+    // second hop: trace a tool back to Panth
+    if(n.type === 'tool') timers.push(setTimeout(() => {
+      const hop2 = lines.filter(l => l.a === 'me' && near.includes(l.b));
+      light(['me'], hop2);
+      near.forEach(o => signal(nodes[o], nodes.me));
+    }, calm ? 0 : 650));
+  }
+  document.getElementById('asks').append(...[['lg','Where is LangGraph used?'],['pt','What runs on PyTorch?'],['ft','How was fine-tuning built?'],['me','What has Panth built?']].map(([id,q]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => ask(id); return b;
+  }));
+  const reset = document.createElement('button');
+  reset.type = 'button'; reset.textContent = 'Reset';
+  reset.onclick = () => { run++; timers.forEach(clearTimeout); svg.classList.remove('focus'); svg.querySelectorAll('.on').forEach(el => el.classList.remove('on')); answer.textContent = 'Pick a question or a node.'; layout(); };
+  document.getElementById('asks').append(reset);
+
+  narrow.addEventListener('change', layout); layout();
+  if(!calm && 'IntersectionObserver' in window){
+    const loop = t => { if(!visible) return; paint(t); requestAnimationFrame(loop); };
+    new IntersectionObserver(es => { const was = visible; visible = es[0].isIntersecting; if(visible && !was) requestAnimationFrame(loop); }).observe(svg);
+  }
+})();
+
+/* lab: a 2-10-10-1 network trained by gradient descent */
+(() => {
+  const cv = document.getElementById('nn'), ctx = cv.getContext('2d'), score = document.getElementById('nn-score'), trainBtn = document.getElementById('train');
+  const sizes = [2,10,10,1];
+  let W, data = [], ink = 1, steps = 0, on = !calm, visible = false, running = false;
+  const reset = () => { steps = 0; W = sizes.slice(1).map((n,l) => Array.from({length:n}, () => Array.from({length:sizes[l]+1}, () => (Math.random()*2-1) * (l ? .7 : 2)))); };
+  function forward(x){
+    const a = [x];
+    W.forEach((layer,l) => a.push(layer.map(w => {
+      let z = w[w.length-1];
+      for(let i=0;i<w.length-1;i++) z += w[i]*a[l][i];
+      return l === W.length-1 ? 1/(1+Math.exp(-z)) : Math.tanh(z);
+    })));
+    return a;
+  }
+  function learn(p, lr){
+    const a = forward([p.x,p.y]);
+    let delta = [a[a.length-1][0] - p.c];
+    for(let l=W.length-1;l>=0;l--){
+      const prev = a[l].map((v,i) => (1-v*v) * W[l].reduce((sum,w,j) => sum + w[i]*delta[j], 0));
+      W[l].forEach((w,j) => { for(let i=0;i<a[l].length;i++) w[i] -= lr*delta[j]*a[l][i]; w[a[l].length] -= lr*delta[j]; });
+      delta = prev;
+    }
+  }
+  function load(kind){
+    data = [];
+    for(let i=0; kind !== 'clear' && i<120; i++){
+      const c = i%2; let x = Math.random()*2-1, y = Math.random()*2-1;
+      if(kind === 'circle'){ const r = c ? Math.random()*.4 : .65 + Math.random()*.3, t = Math.random()*7; x = r*Math.cos(t); y = r*Math.sin(t); }
+      if(kind === 'xor'){ x = (.15 + Math.random()*.75) * (Math.random()<.5 ? -1 : 1); y = (.15 + Math.random()*.75) * ((x>0) === !!c ? 1 : -1); }
+      if(kind === 'spiral'){ const r = .1 + (i/120)*.82, t = r*6.5 + c*Math.PI; x = r*Math.cos(t); y = r*Math.sin(t); }
+      data.push({x,y,c});
+    }
+    reset(); draw();
+  }
+  function draw(){
+    const G = 36, cell = cv.width/G;
+    for(let i=0;i<G;i++) for(let j=0;j<G;j++){
+      const q = data.length ? forward([(i+.5)/G*2-1, (j+.5)/G*2-1])[3][0] : .5;
+      const to = q > .5 ? [224,83,47] : [79,168,160], k = Math.abs(q-.5)*1.5;
+      ctx.fillStyle = `rgb(${[16,39,31].map((v,n) => Math.round(v + (to[n]-v)*k)).join()})`;
+      ctx.fillRect(i*cell, j*cell, cell+1, cell+1);
+    }
+    let right = 0;
+    data.forEach(p => {
+      if((forward([p.x,p.y])[3][0] > .5) === !!p.c) right++;
+      ctx.beginPath(); ctx.arc((p.x+1)*cv.width/2, (p.y+1)*cv.height/2, 5, 0, 7);
+      ctx.fillStyle = p.c ? '#E0532F' : '#4FA8A0'; ctx.strokeStyle = '#FFF7E3'; ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
+    });
+    score.textContent = data.length ? `Step ${steps}. Training accuracy ${Math.round(right/data.length*100)}%` : 'Empty board. Add some dots.';
+  }
+  function loop(){
+    if(!on || !visible || !data.length || steps >= 3000){ running = false; return; }
+    for(let n=0;n<6;n++){ for(let i=0;i<60;i++) learn(data[Math.random()*data.length|0], .03); steps++; }
+    draw(); requestAnimationFrame(loop);
+  }
+  const go = () => { if(!running){ running = true; requestAnimationFrame(loop); } };
+  const label = () => trainBtn.textContent = on ? 'Pause' : 'Train';
+  cv.addEventListener('click', e => {
+    const r = cv.getBoundingClientRect();
+    data.push({x:(e.clientX-r.left-cv.clientLeft)/cv.clientWidth*2-1, y:(e.clientY-r.top-cv.clientTop)/cv.clientHeight*2-1, c:ink});
+    steps = 0; draw(); go();
+  });
+  document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { load(b.dataset.set); go(); });
+  document.getElementById('ink').onclick = e => { ink = 1-ink; e.target.textContent = 'Dropping: ' + (ink ? 'red' : 'teal'); };
+  trainBtn.onclick = () => { on = !on; steps = 0; label(); go(); };
+  label(); load('circle');
+  if('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible) go(); }).observe(cv);
+})();
+
+/* lab: sorting race */
+(() => {
+  const N = 32, btn = document.getElementById('race'), result = document.getElementById('race-score');
+  function* bubble(a){ for(let end=a.length-1;end>0;end--) for(let i=0;i<end;i++){ yield [i,i+1]; if(a[i]>a[i+1]) [a[i],a[i+1]] = [a[i+1],a[i]]; } }
+  function* quick(a, lo=0, hi=a.length-1){
+    if(lo >= hi) return;
+    let k = lo;
+    for(let i=lo;i<hi;i++){ yield [i,hi]; if(a[i] < a[hi]){ [a[i],a[k]] = [a[k],a[i]]; k++; } }
+    [a[k],a[hi]] = [a[hi],a[k]];
+    yield* quick(a, lo, k-1); yield* quick(a, k+1, hi);
+  }
+  const draw = (id, a, hot=[]) => {
+    const cv = document.getElementById(id), c = cv.getContext('2d'), w = cv.width/N;
+    c.clearRect(0,0,cv.width,cv.height);
+    a.forEach((v,i) => { c.fillStyle = hot.includes(i) ? '#FFF7E3' : ['#F0AE2E','#EC8231','#E0532F','#4FA8A0'][Math.floor((v-1)/N*4)]; const h = v/N*(cv.height-12); c.fillRect(i*w+1.5, cv.height-h, w-3, h); });
+  };
+  let base = [];
+  const shuffle = () => { base = Array.from({length:N}, (_,i) => i+1); for(let i=N-1;i>0;i--){ const j = Math.random()*(i+1)|0; [base[i],base[j]] = [base[j],base[i]]; } };
+  shuffle(); draw('bubble', base); draw('quick', base);
+  btn.onclick = () => {
+    btn.disabled = true; shuffle(); result.textContent = 'Racing…';
+    let left = 2; const count = {};
+    [['bubble',bubble],['quick',quick]].forEach(([id,algo]) => {
+      const a = base.slice(), it = algo(a); count[id] = 0;
+      const tick = () => {
+        let hot = [], step;
+        for(let k = 0; k < (calm ? 1e6 : 1); k++){ step = it.next(); if(step.done) break; hot = step.value; count[id]++; }
+        document.getElementById('n-'+id).textContent = count[id];
+        draw(id, a, step.done ? [] : hot);
+        if(!step.done) return setTimeout(tick, 18);
+        if(--left === 0){ btn.disabled = false; btn.textContent = 'Race again'; result.textContent = `Bubble sort: ${count.bubble} comparisons. Quicksort: ${count.quick}.`; }
+      };
+      tick();
+    });
+  };
+})();
+
+/* Byte the robot */
+(() => {
+  const bot = document.getElementById('bot'), say = document.getElementById('bot-say'), eyes = document.getElementById('eyes'), tuck = document.getElementById('bot-toggle');
+  const LINES = {
+    top:"Hi, I'm Byte. Scroll down and I'll ride along.",
+    about:'Try the terminal. Type "help".',
+    pipeline:'Press "Send data". I like watching the parcels.',
+    graph:'Drag a node. The graph does not mind.',
+    lab:'Load the spiral and watch the network work for it.',
+    skills:'That is a well stocked toolbox.',
+    projects:'Point at a disk to slide its shutter.',
+    experience:'This is how Panth got here.',
+    contact:'Send a postcard. Panth would like that.'
+  };
+  const EXTRA = ['Beep boop. 10/10, would scroll again.','Why did the model go to school? To lower its loss.','There are 10 kinds of people: those who read binary and those who do not.','My favourite sort is quicksort. I am impatient.'];
+  let here = '', quiet, rolling, waving, next = 0;
+  function speak(text){
+    say.textContent = text;
+    bot.classList.add('talking');
+    clearTimeout(quiet); quiet = setTimeout(() => bot.classList.remove('talking'), 4500);
+  }
+  function move(cls, holder){ bot.classList.remove(cls); void bot.offsetWidth; bot.classList.add(cls); clearTimeout(holder); return setTimeout(() => bot.classList.remove(cls), 1600); }
+  const spots = Object.keys(LINES).map(id => document.getElementById(id));
+  function where(){
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const found = atEnd ? spots[spots.length-1] : spots.filter(el => el.getBoundingClientRect().top < innerHeight*.55).pop();
+    const id = found ? found.id : 'top';
+    if(id !== here){ here = id; speak(LINES[id]); waving = move('wave', waving); }
+  }
+  addEventListener('scroll', () => {
+    bot.classList.add('rolling');
+    clearTimeout(rolling); rolling = setTimeout(() => { bot.classList.remove('rolling'); where(); }, 220);
+  }, {passive:true});
+  addEventListener('pointermove', e => {
+    const r = eyes.ownerSVGElement.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height*.34), d = Math.hypot(dx,dy) || 1;
+    eyes.setAttribute('transform', `translate(${dx/d*5} ${dy/d*4})`);
+  }, {passive:true});
+  document.getElementById('bot-body').onclick = () => {
+    if(bot.classList.contains('tucked')) return tuckAway(false);
+    speak(EXTRA[next++ % EXTRA.length]); move('dance');
+  };
+  function tuckAway(yes){ bot.classList.toggle('tucked', yes); tuck.hidden = yes; if(!yes) speak('I am back.'); }
+  tuck.onclick = () => tuckAway(true);
+  setTimeout(where, 900);
+})();
 </script>
 </body>
 </html>
