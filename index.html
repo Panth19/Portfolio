@@ -85,20 +85,18 @@ h1{font-size:clamp(68px,13vw,150px);line-height:.95;text-shadow:4px 4px 0 var(--
 
 .side{font:700 20px var(--body);margin:40px 0 20px}
 .side:first-of-type{margin-top:0}
-.tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.disks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
 .tape{display:flex;flex-direction:column}
-.shell{background:var(--c);border:2px solid #1F2647;border-radius:16px;padding:12px 14px 0;color:#1F2647}
-.label{background:#FFF7E3;border:2px solid #1F2647;border-radius:8px;padding:10px 12px;min-height:78px;display:flex;flex-direction:column;justify-content:center}
-.label h3{font-size:19px}
-.label small{font-size:13px;color:#4A5072}
-.window{margin:12px auto;width:76%;background:#1F2647;border-radius:99px;padding:7px;display:flex;justify-content:space-between;align-items:center}
-.reel{width:38px;height:38px;border-radius:50%;background:repeating-conic-gradient(#FFF7E3 0 30deg,#1F2647 30deg 60deg);border:5px solid #FFF7E3}
-.film{flex:1;height:14px;margin:0 10px;background:#6B4A3A;border-radius:3px}
-.foot{width:62%;margin:0 auto;height:14px;border:2px solid #1F2647;border-bottom:0;border-radius:10px 10px 0 0;background:#ffffff40}
-.tape:hover .reel,.tape:focus-within .reel{animation:spin 1.6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tape p{font-size:15px;margin:14px 2px 10px;flex:1;color:var(--soft)}
-.tape a{font-weight:700;align-self:flex-start}
+.disk{background:var(--c);border:2px solid #1F2647;border-radius:10px 26px 10px 10px;padding:0 16px 16px;color:#1F2647}
+.slot{position:relative;width:62%;height:52px;margin:0 auto 14px;border:2px solid #1F2647;border-top:0;border-radius:0 0 8px 8px;background:repeating-linear-gradient(90deg,#d9d6cc 0 3px,#c4c0b4 3px 4px);overflow:hidden}
+.shutter{position:absolute;top:9px;left:16%;width:22%;height:32px;background:#1F2647;border-radius:3px;transition:left .35s}
+.disk-card:hover .shutter,.disk-card:focus-within .shutter{left:62%}
+.label{background:#FFF7E3;border:2px solid #1F2647;border-radius:6px;padding:12px;min-height:112px;display:flex;flex-direction:column;justify-content:center;border-top:10px solid #1F2647}
+.label h3{font-size:19px;line-height:1.4}
+.label small{font-size:13px;line-height:1.5;color:#4A5072}
+.disk-card{display:flex;flex-direction:column}
+.disk-card p{font-size:15px;margin:14px 2px 10px;flex:1;color:var(--soft)}
+.disk-card a{font-weight:700;align-self:flex-start}
 
 .night{background:var(--night);color:var(--night-text)}
 .line{list-style:none;border-left:4px dotted var(--mustard);margin-left:8px}
@@ -122,6 +120,33 @@ textarea{min-height:130px;resize:vertical;line-height:32px;background:repeating-
 
 footer{padding:28px 0 44px;text-align:center;font-size:15px}
 
+
+/* motion and pointer */
+@media(hover:hover) and (pointer:fine){
+  body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2v24l7-6 4 9 5-2-4-9h10z' fill='%23E0532F' stroke='%23FFF7E3' stroke-width='2.5'/%3E%3C/svg%3E") 3 2,auto}
+  a,button,.disk-card,.tags span{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2v24l7-6 4 9 5-2-4-9h10z' fill='%23F0AE2E' stroke='%231F2647' stroke-width='2.5'/%3E%3C/svg%3E") 3 2,pointer}
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#progress{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:left;transform:scaleX(0);z-index:40;background:linear-gradient(90deg,#F0AE2E 25%,#EC8231 0 50%,#E0532F 0 75%,#1E7C76 0)}
+h1 span{display:inline-block;animation:drop .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*70ms)}
+h1 span.landed{animation:none}
+h1 span.landed:hover{animation:wiggle .5s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-12deg)}}
+@keyframes wiggle{30%{transform:translateY(-14px) rotate(-8deg)}60%{transform:rotate(6deg)}}
+.arch{animation:float 6s ease-in-out infinite}
+.arch::before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(#FFF7E355 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stripes i{animation:slide 1s ease-out both}
+.stripes i:nth-child(2){animation-delay:.12s}.stripes i:nth-child(3){animation-delay:.24s}.stripes i:nth-child(4){animation-delay:.36s}
+@keyframes slide{from{transform:translateX(-100%)}}
+.tags span{transition:transform .2s,background .2s}
+.tags span:hover{transform:translateY(-4px) rotate(-3deg);background:var(--mustard);color:#1F2647}
+.disk{transition:transform .15s ease-out}
+.line>li:hover::before{animation:pulse .9s infinite}
+@keyframes pulse{50%{transform:scale(1.4)}}
+.btn.primary::after{content:"";display:inline-block;width:0;height:0;margin-left:10px;border-block:6px solid transparent;border-left:9px solid currentColor;animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
 @media(min-width:861px){#side-a{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
   .hero-grid,.split,.postcard{grid-template-columns:1fr}
@@ -129,7 +154,7 @@ footer{padding:28px 0 44px;text-align:center;font-size:15px}
   .spec>div{grid-template-columns:1fr;gap:12px}
   .postcard form{border-right:0;border-bottom:2px dashed var(--ink)}
   .postcard form,.addr{padding:24px}
-  .tapes{grid-template-columns:1fr}
+  .disks{grid-template-columns:1fr}
   .links a{padding:4px 7px;font-size:14px}
   nav .wrap{padding-top:8px;padding-bottom:8px}
   nav{position:static}
@@ -139,6 +164,8 @@ footer{padding:28px 0 44px;text-align:center;font-size:15px}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <nav>
   <div class="wrap">
@@ -162,11 +189,11 @@ footer{padding:28px 0 44px;text-align:center;font-size:15px}
       <p class="title">AI and machine learning engineer, and M.S. Artificial Intelligence student</p>
       <p class="lede">I build AI that can see, listen and act: multimodal agents, fine-tuned LLMs, RAG pipelines and 3D perception, with the data and MLOps plumbing underneath.</p>
       <div class="row">
-        <a class="btn primary" href="#projects">Play my projects</a>
+        <a class="btn primary" href="#projects">Open my projects</a>
         <a class="btn" href="#contact">Write to me</a>
         <a href="https://github.com/Panth19" target="_blank" rel="noopener">github.com/Panth19</a>
       </div>
-      <p class="facts">Joining Boeing in January 2027 as a Future Flight Operations Research Intern. Based in Germany. English C1, German A2.</p>
+      <p class="facts">Based in Germany. English C1, German A2.</p>
     </div>
     <div class="arch">
       <div class="sun" aria-hidden="true">PP</div>
@@ -213,11 +240,11 @@ Try: help</div>
 
 <section id="projects">
   <div class="wrap">
-    <h2>The mixtape</h2>
-    <h3 class="side">Side A: featured</h3>
-    <div class="tapes" id="side-a"></div>
-    <h3 class="side">Side B: more tracks</h3>
-    <div class="tapes" id="side-b"></div>
+    <h2>The disk box</h2>
+    <h3 class="side">Disk drive A: featured</h3>
+    <div class="disks" id="side-a"></div>
+    <h3 class="side">Disk drive B: more work</h3>
+    <div class="disks" id="side-b"></div>
     <p style="margin-top:40px"><a class="btn" href="https://github.com/Panth19?tab=repositories" target="_blank" rel="noopener">See all repositories</a></p>
   </div>
 </section>
@@ -293,7 +320,7 @@ Try: help</div>
 </section>
 
 <footer>
-  <div class="wrap">© 2026 Panth Patel. Made with curiosity and four stripes. <a href="#top">Rewind to top</a></div>
+  <div class="wrap">© 2026 Panth Patel. Made with curiosity and four stripes. <a href="#top">Back to top</a></div>
 </footer>
 
 <script>
@@ -310,10 +337,10 @@ document.getElementById('spec').innerHTML = SKILLS.map(([n,c,list]) =>
 
 const gh = 'https://github.com/Panth19/';
 const A = [
-  ['Multimodal Agentic AI for Automotive HMI','Python, LangGraph, Whisper, MCP, A2A','','Combines speech, vision and text for context-aware dialogue and simulated vehicle control. Streaming FastAPI backend with safety guardrails, tested over 100+ multi-turn interactions.'],
-  ['CAD Component Recognition','PyTorch, trimesh, geometric deep learning','','Compared PointNet-style, depth-view and fusion models on 540 synthetic 3D parts in 9 classes: 94.1% for the neural approach against 98.7% for a Random Forest, with a failure found on rotated parts.'],
+  ['Multimodal Agentic AI for Automotive HMI','Python, LangGraph, Whisper, MCP, A2A','automotive-agentic-ai-system','Combines speech, vision and text for context-aware dialogue and simulated vehicle control. Streaming FastAPI backend with safety guardrails, tested over 100+ multi-turn interactions.'],
+  ['CAD Component Recognition','PyTorch, trimesh, geometric deep learning','CAD_Intelligence','Compared PointNet-style, depth-view and fusion models on 540 synthetic 3D parts in 9 classes: 94.1% for the neural approach against 98.7% for a Random Forest, with a failure found on rotated parts.'],
   ['LLM Evaluation and Edge MLOps','Hugging Face, MLflow, ONNX, Jetson','','Fine-tuned and evaluated open-source LLMs for automotive question answering, including hallucination tests, then optimized them with ONNX and quantization for edge-style deployment.'],
-  ['RAG Workflow Orchestrator','LangGraph, Pinecone, FastAPI, Docker, AWS','','Retrieval and agentic tool-calling workflows over 100 unstructured documents and pages, with ingestion, chunking, indexing and retrieval-quality evaluation.']
+  ['RAG Workflow Orchestrator','LangGraph, Pinecone, FastAPI, Docker, AWS','RAG-Based-Generative-AI-Workflow-Orchestrator','Retrieval and agentic tool-calling workflows over 100 unstructured documents and pages, with ingestion, chunking, indexing and retrieval-quality evaluation.']
 ];
 const B = [
   ['LLM Fine-Tuning Pipeline','PyTorch, PEFT / LoRA, Weights & Biases','FineTuningLLMs','PEFT/LoRA pipelines for CodeT5 and Gemma-2 with training-loss and validation monitoring.'],
@@ -326,20 +353,19 @@ const B = [
   ['Agentic RAG with LangGraph','Python','LangGraph-Agentic-RAG','Self-correcting RAG system using LangGraph and FAISS, with an error-recovery loop (Self-RAG) and automated BeautifulSoup web-scraping ingestion.']
 ];
 const COLORS = ['#E0532F','#F0AE2E','#4FA8A0','#EC8231'];
-function tapes(id, list, offset){
+function disks(id, list, offset){
   document.getElementById(id).innerHTML = list.map(([name,lang,repo,desc],i) => `
-    <article class="tape">
-      <div class="shell" style="--c:${COLORS[(i+offset)%4]}" aria-hidden="false">
+    <article class="disk-card">
+      <div class="disk" style="--c:${COLORS[(i+offset)%4]}">
+        <div class="slot" aria-hidden="true"><span class="shutter"></span></div>
         <div class="label"><h3>${name}</h3><small>${lang}</small></div>
-        <div class="window" aria-hidden="true"><span class="reel"></span><span class="film"></span><span class="reel"></span></div>
-        <div class="foot" aria-hidden="true"></div>
       </div>
       <p>${desc}</p>
-      ${repo ? `<a href="${gh}${repo}.git" target="_blank" rel="noopener" aria-label="View code for ${name}">View code</a>` : ''}
+      ${repo ? `<a href="${gh}${repo}" target="_blank" rel="noopener" aria-label="View code for ${name}">View code</a>` : ''}
     </article>`).join('');
 }
-tapes('side-a', A, 0);
-tapes('side-b', B, 3);
+disks('side-a', A, 0);
+disks('side-b', B, 3);
 
 /* terminal */
 const out = document.getElementById('out');
@@ -411,6 +437,67 @@ document.getElementById('contact-form').addEventListener('submit', function(e){
   })
   .finally(() => { btn.disabled = false; btn.textContent = 'Send postcard'; });
 });
+
+/* motion and pointer */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+const h1 = document.querySelector('h1');
+h1.setAttribute('aria-label', 'Panth Patel');
+let n = 0;
+h1.innerHTML = ['Panth','Patel'].map(w => [...w].map(ch => `<span aria-hidden="true" style="--i:${n++}">${ch}</span>`).join('')).join('<br>');
+
+h1.addEventListener('animationend', e => { if(e.animationName === 'drop') e.target.classList.add('landed'); });
+if(calm) h1.querySelectorAll('span').forEach(x => x.classList.add('landed'));
+
+const bar = document.getElementById('progress');
+const progress = () => bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+addEventListener('scroll', progress, {passive:true}); progress();
+
+if(!calm && 'IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e,i) => {
+    e.target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*90,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'});
+    e.target.style.opacity = '';
+    io.unobserve(e.target);
+  }), {threshold:.12});
+  document.querySelectorAll('section h2,.crt,.spec>div,.disk-card,.line>li,.postcard').forEach(el => { el.style.opacity = 0; io.observe(el); });
+}
+
+if(!calm && fine){
+  document.querySelectorAll('.disk-card').forEach(card => {
+    const disk = card.querySelector('.disk');
+    card.addEventListener('pointermove', e => {
+      const r = disk.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = Math.min(.5, (e.clientY - r.top) / r.height - .5);
+      disk.style.transform = `perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-6px)`;
+    });
+    card.addEventListener('pointerleave', () => disk.style.transform = '');
+  });
+}
+
+if(!calm){
+  const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  const hues = ['#F0AE2E','#EC8231','#E0532F','#1E7C76'];
+  let bits = [], running = false, k = 0;
+  const size = () => { const d = devicePixelRatio || 1; cv.width = innerWidth*d; cv.height = innerHeight*d; ctx.setTransform(d,0,0,d,0,0); };
+  addEventListener('resize', size); size();
+  function draw(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    bits = bits.filter(b => (b.life -= .03) > 0);
+    bits.forEach(b => {
+      b.x += b.vx; b.y += b.vy;
+      ctx.globalAlpha = b.life; ctx.fillStyle = b.c;
+      ctx.fillRect(b.x, b.y, b.s*b.life, b.s*b.life);
+    });
+    running = bits.length > 0;
+    if(running) requestAnimationFrame(draw);
+  }
+  const add = b => { bits.push(b); if(!running){ running = true; requestAnimationFrame(draw); } };
+  if(fine) addEventListener('pointermove', e => add({x:e.clientX+10, y:e.clientY+18, vx:0, vy:.6, s:9, life:.9, c:hues[k++%4]}), {passive:true});
+  addEventListener('pointerdown', e => {
+    for(let i=0;i<14;i++){ const a = i/14*Math.PI*2; add({x:e.clientX, y:e.clientY, vx:Math.cos(a)*4, vy:Math.sin(a)*4, s:10, life:1, c:hues[i%4]}); }
+  });
+}
 </script>
 </body>
 </html>
