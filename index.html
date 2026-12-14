@@ -3,404 +3,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PANTH PATEL — AI & DATA ENGINEER</title>
-<meta name="description" content="Panth Patel — M.S. Artificial Intelligence student. Building agentic AI, RAG systems, scalable data pipelines, and analytics dashboards.">
+<title>Panth Patel · AI and ML Engineer</title>
+<meta name="description" content="Panth Patel, M.S. Artificial Intelligence student. Building multimodal agentic AI, LLM systems, 3D perception and data pipelines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Shrikhand&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
-  --black:#000000;
-  --white:#FFFFFF;
-  --blue:#0000FF;
-  --success:#008000;
-  --warning:#FFA500;
-  --error:#FF0000;
-  --sunken:#F0F0F0;
-  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px;
-  --sp-5:40px; --sp-6:64px; --sp-7:80px; --sp-8:120px;
-  --font-head:'Archivo Black', Arial Black, sans-serif;
-  --font-body:'Work Sans', Helvetica, Arial, sans-serif;
-  --font-mono:'Space Mono', 'Courier New', monospace;
+  --paper:#F6E9CC; --card:#FFF7E3; --ink:#1F2647; --soft:#4A5072;
+  --tomato:#E0532F; --mustard:#F0AE2E; --teal:#1E7C76; --orange:#EC8231;
+  --night:#1F2647; --night-text:#F6E9CC; --link:#A8361A;
+  --display:'Shrikhand', Georgia, serif;
+  --body:'Figtree', system-ui, sans-serif;
+  --term:'VT323', 'Courier New', monospace;
 }
-*{margin:0;padding:0;box-sizing:border-box;border-radius:0 !important;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--white);
-  color:var(--black);
-  font-family:var(--font-body);
-  font-size:16px;
-  line-height:1.6;
+:root[data-theme="dark"]{
+  --paper:#161A30; --card:#202644; --ink:#F6E9CC; --soft:#C3BCA6;
+  --night:#0F1224; --link:#FFB49F;
 }
-::selection{background:var(--black);color:var(--white);}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);transition:background .3s,color .3s;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:32px}
+section{padding:88px 0}
 
-h1{font-family:var(--font-head);font-size:64px;font-weight:400;line-height:1.0;text-transform:uppercase;}
-h2{font-family:var(--font-head);font-size:48px;font-weight:400;line-height:1.05;text-transform:uppercase;}
-h3{font-family:var(--font-head);font-size:32px;font-weight:400;line-height:1.1;text-transform:uppercase;}
-h4{font-family:var(--font-body);font-size:22px;font-weight:600;line-height:1.2;}
-.mono{font-family:var(--font-mono);font-size:15px;line-height:1.5;}
-.small{font-size:14px;line-height:1.5;}
-.tiny{font-size:12px;line-height:1.4;}
+nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-size:24px;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 12px;border-radius:99px}
+.links a:hover{background:var(--mustard);color:#1F2647}
+#lamp{font:500 15px var(--body);color:var(--ink);background:none;border:2px solid var(--ink);border-radius:99px;padding:4px 14px;cursor:pointer}
 
-a{color:var(--blue);text-decoration:underline;}
-a:hover{background:var(--blue);color:var(--white);}
+.hero{padding:64px 0 0}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center}
+.hello{font-size:19px;font-weight:700;margin-bottom:4px}
+h1{font-size:clamp(68px,13vw,150px);line-height:.95;text-shadow:4px 4px 0 var(--mustard),8px 8px 0 var(--tomato);margin-bottom:32px}
+.title{font-size:clamp(20px,2.6vw,27px);font-weight:700;line-height:1.3;margin-bottom:14px}
+.lede{max-width:600px;color:var(--soft);margin-bottom:28px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-block;font:700 16px var(--body);text-decoration:none;cursor:pointer;padding:13px 26px;border-radius:99px;border:2px solid var(--ink);background:var(--card);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.primary{background:var(--tomato);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+.facts{margin-top:28px;font-size:15px;color:var(--soft)}
 
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--sp-4);}
+.arch{position:relative;border:2px solid var(--ink);border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--mustard);box-shadow:10px 10px 0 var(--teal)}
+.arch .sun{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:96px var(--display);color:#FFF7E3;text-shadow:5px 5px 0 var(--tomato)}
+.arch img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
 
-nav{
-  position:sticky;top:0;z-index:100;
-  background:var(--white);
-  border-bottom:5px solid var(--black);
-}
-.nav-inner{
-  display:flex;justify-content:space-between;align-items:stretch;
-  max-width:1180px;margin:0 auto;
-}
-.nav-logo{
-  font-family:var(--font-head);font-size:20px;text-transform:uppercase;
-  padding:14px var(--sp-4);
-  border-right:3px solid var(--black);
-  background:var(--black);color:var(--white);
-  text-decoration:none;letter-spacing:2px;
-  display:flex;align-items:center;
-}
-.nav-logo:hover{background:var(--white);color:var(--black);}
-.nav-links{display:flex;}
-.nav-links a{
-  font-family:var(--font-body);font-weight:600;font-size:13px;
-  text-transform:uppercase;letter-spacing:2px;
-  color:var(--black);text-decoration:none;
-  padding:14px var(--sp-3);
-  border-left:3px solid var(--black);
-  display:flex;align-items:center;
-}
-.nav-links a:hover{background:var(--black);color:var(--white);}
+.stripes{margin-top:72px}
+.stripes i{display:block;height:14px}
+.stripes i:nth-child(1){background:var(--mustard)}
+.stripes i:nth-child(2){background:var(--orange)}
+.stripes i:nth-child(3){background:var(--tomato)}
+.stripes i:nth-child(4){background:var(--teal)}
 
-.hero{
-  border-bottom:5px solid var(--black);
-  padding:var(--sp-7) 0 var(--sp-6);
-}
-.hero-grid{
-  display:grid;grid-template-columns:1fr 300px;
-  gap:var(--sp-6);align-items:start;
-}
-.hero h1{font-size:clamp(48px,9vw,110px);margin-bottom:var(--sp-3);}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.split p{margin-bottom:16px}
+.crt{background:#D9CBA8;border:2px solid #1F2647;border-radius:26px;padding:18px 18px 12px;box-shadow:8px 8px 0 var(--mustard)}
+.screen{background:#10271F;color:#9CF5B5;border-radius:18px/22px;padding:18px;font:20px/1.3 var(--term);box-shadow:inset 0 0 40px #000a}
+#out{height:250px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .you{color:#FFD277}
+.prompt{display:flex;gap:8px;margin-top:8px}
+#cmd{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid #9CF5B555;color:inherit;font:inherit}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keys button{font:700 13px var(--body);background:#FFF7E3;color:#1F2647;border:2px solid #1F2647;border-radius:8px;padding:4px 12px;box-shadow:0 3px 0 #1F2647;cursor:pointer}
+.keys button:active{transform:translateY(3px);box-shadow:none}
 
-.photo-frame{
-  border-top:5px solid #0000FF;
-  border-left:5px solid #0000FF;
-  border-right:5px solid #FF6B00;
-  border-bottom:5px solid #FF6B00;
-  background:var(--sunken);
-  width:300px;height:340px;
-  position:relative;
-  overflow:hidden;
-  transition: border-color 0.15s ease;
-}
-.photo-frame:hover{
-  border-top:5px solid #FF6B00;
-  border-left:5px solid #FF6B00;
-  border-right:5px solid #0000FF;
-  border-bottom:5px solid #0000FF;
-}
-.photo-frame img{
-  width:100%;height:100%;
-  object-fit:cover;
-  display:block;
-  filter:none;
-}
-.photo-placeholder{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  gap:var(--sp-2);
-  font-family:var(--font-mono);font-size:12px;
-  text-transform:uppercase;text-align:center;
-  padding:var(--sp-3);
-}
-.photo-placeholder .initials{
-  font-family:var(--font-head);font-size:96px;line-height:1;
-  color:#0000FF;
-}
-.photo-caption{
-  border-left:5px solid #0000FF;
-  border-right:5px solid #FF6B00;
-  border-bottom:5px solid #FF6B00;
-  border-top:none;
-  background:#0000FF;color:#FFFFFF;
-  font-family:var(--font-mono);font-size:12px;
-  text-transform:uppercase;letter-spacing:1px;
-  padding:6px 12px;
-  width:300px;
-}
+.spec{border-top:2px solid var(--ink)}
+.spec>div{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:20px 0;border-bottom:2px solid var(--ink);align-items:start}
+.spec h3{font-size:21px;display:flex;gap:12px;align-items:center}
+.spec h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--card);border:1.5px solid var(--ink);border-radius:99px;padding:3px 13px;font-size:14px;font-weight:500}
 
-.hero .role{
-  display:inline-block;
-  background:var(--black);color:var(--white);
-  font-family:var(--font-mono);font-size:15px;
-  padding:8px 16px;
-  margin-bottom:var(--sp-4);
-  text-transform:uppercase;letter-spacing:2px;
-}
-.hero p.lede{max-width:680px;font-size:18px;margin-bottom:var(--sp-5);}
-.hero-meta{
-  font-family:var(--font-mono);font-size:13px;
-  border-top:3px solid var(--black);
-  padding-top:var(--sp-3);
-  display:flex;gap:var(--sp-5);flex-wrap:wrap;
-  text-transform:uppercase;
-}
+.side{font:700 20px var(--body);margin:40px 0 20px}
+.side:first-of-type{margin-top:0}
+.tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.tape{display:flex;flex-direction:column}
+.shell{background:var(--c);border:2px solid #1F2647;border-radius:16px;padding:12px 14px 0;color:#1F2647}
+.label{background:#FFF7E3;border:2px solid #1F2647;border-radius:8px;padding:10px 12px;min-height:78px;display:flex;flex-direction:column;justify-content:center}
+.label h3{font-size:19px}
+.label small{font-size:13px;color:#4A5072}
+.window{margin:12px auto;width:76%;background:#1F2647;border-radius:99px;padding:7px;display:flex;justify-content:space-between;align-items:center}
+.reel{width:38px;height:38px;border-radius:50%;background:repeating-conic-gradient(#FFF7E3 0 30deg,#1F2647 30deg 60deg);border:5px solid #FFF7E3}
+.film{flex:1;height:14px;margin:0 10px;background:#6B4A3A;border-radius:3px}
+.foot{width:62%;margin:0 auto;height:14px;border:2px solid #1F2647;border-bottom:0;border-radius:10px 10px 0 0;background:#ffffff40}
+.tape:hover .reel,.tape:focus-within .reel{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tape p{font-size:15px;margin:14px 2px 10px;flex:1;color:var(--soft)}
+.tape a{font-weight:700;align-self:flex-start}
 
-.btn{
-  display:inline-block;cursor:pointer;
-  font-family:var(--font-body);font-weight:600;
-  text-transform:uppercase;letter-spacing:2px;
-  text-decoration:none;text-align:center;
-  border:3px solid var(--black);
-}
-.btn-primary{background:var(--black);color:var(--white);}
-.btn-primary:hover{background:var(--white);color:var(--black);}
-.btn-primary:active{background:var(--black);color:var(--white);border-width:5px;}
-.btn-secondary{background:var(--white);color:var(--black);}
-.btn-secondary:hover{background:var(--black);color:var(--white);}
-.btn-ghost{background:transparent;color:var(--black);border:none;text-decoration:underline;}
-.btn-ghost:hover{color:var(--blue);background:transparent;}
-.btn-md{padding:10px 24px;font-size:14px;min-height:44px;}
-.btn-lg{padding:16px 40px;font-size:18px;min-height:56px;}
-.btn-row{display:flex;gap:var(--sp-3);flex-wrap:wrap;}
+.night{background:var(--night);color:var(--night-text)}
+.line{list-style:none;border-left:4px dotted var(--mustard);margin-left:8px}
+.line>li{position:relative;padding:0 0 36px 32px}
+.line>li:last-child{padding-bottom:0}
+.line>li::before{content:"";position:absolute;left:-12px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--tomato);border:3px solid var(--night-text)}
+.line time{color:var(--mustard);font-weight:700;font-size:15px}
+.line h3{font-size:24px;margin:4px 0 8px}
+.line ul{padding-left:20px;max-width:720px}
 
-section{padding:var(--sp-7) 0;border-bottom:5px solid var(--black);}
-.section-tag{
-  font-family:var(--font-mono);font-size:13px;
-  text-transform:uppercase;letter-spacing:2px;
-  margin-bottom:var(--sp-2);
-}
-.section-tag::before{content:"// ";}
-section h2{margin-bottom:var(--sp-5);}
+.postcard{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:10px 10px 0 var(--tomato);display:grid;grid-template-columns:1.3fr 1fr}
+.postcard form{padding:32px;border-right:2px dashed var(--ink)}
+.addr{padding:32px;overflow-wrap:anywhere}
+.stamp{float:right;width:84px;height:100px;border:4px dotted var(--ink);background:var(--mustard);color:#1F2647;font:42px var(--display);display:grid;place-items:center;transform:rotate(4deg);margin:0 0 16px 16px}
+.addr dt{font-weight:700;margin-top:18px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+input:not(#cmd),textarea{width:100%;font:400 16px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:6px 2px;margin-bottom:20px}
+textarea{min-height:130px;resize:vertical;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#8886 31px 32px) local}
+#form-note{margin-top:16px;font-weight:700;display:none;color:var(--teal)}
+#form-note.error{color:var(--link)}
 
-.inverted{background:var(--black);color:var(--white);}
-.inverted a{color:var(--white);}
-.inverted a:hover{background:var(--white);color:var(--black);}
+footer{padding:28px 0 44px;text-align:center;font-size:15px}
 
-.about-grid{display:grid;grid-template-columns:2fr 1fr;gap:var(--sp-6);align-items:start;}
-.about-grid p{margin-bottom:var(--sp-3);}
-.fact-block{border:3px solid var(--black);}
-.fact-block div{
-  padding:12px 16px;border-bottom:3px solid var(--black);
-  font-family:var(--font-mono);font-size:14px;
-}
-.fact-block div:last-child{border-bottom:none;}
-.fact-block b{font-family:var(--font-head);font-weight:400;font-size:12px;text-transform:uppercase;display:block;letter-spacing:1px;}
-
-.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);}
-.chip{
-  background:var(--white);color:var(--black);
-  border:2px solid var(--black);
-  padding:4px 12px;
-  font-size:10px;font-weight:600;
-  text-transform:uppercase;letter-spacing:1px;
-  font-family:var(--font-body);
-}
-.chip:hover{background:var(--black);color:var(--white);}
-.skill-group{margin-bottom:var(--sp-4);}
-.skill-group h4{font-family:var(--font-head);font-weight:400;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--sp-2);}
-
-.status-chip{
-  display:inline-block;background:var(--white);
-  border:2px solid var(--success);color:var(--success);
-  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;
-  padding:2px 10px;
-}
-
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:var(--sp-4);}
-.card{
-  background:var(--white);color:var(--black);
-  border:3px solid var(--black);
-  padding:var(--sp-4);
-  display:flex;flex-direction:column;
-}
-.card.featured{border-width:5px;}
-.card:hover{outline:none;}
-.card .lang{
-  font-family:var(--font-mono);font-size:12px;text-transform:uppercase;
-  border-bottom:3px solid var(--black);
-  padding-bottom:var(--sp-2);margin-bottom:var(--sp-3);
-  display:flex;justify-content:space-between;
-}
-.card h3{font-size:22px;word-break:break-word;margin-bottom:var(--sp-3);}
-.card p{font-size:14px;line-height:1.5;flex:1;margin-bottom:var(--sp-3);}
-.card .card-links{display:flex;gap:var(--sp-2);flex-wrap:wrap;}
-.card .card-links a{
-  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;
-  color:var(--black);text-decoration:none;
-  border:3px solid var(--black);padding:6px 16px;background:var(--white);
-}
-.card .card-links a:hover{background:var(--black);color:var(--white);}
-.card .card-links a.live{background:var(--black);color:var(--white);}
-.card .card-links a.live:hover{background:var(--white);color:var(--black);}
-#gh-status{font-family:var(--font-mono);font-size:13px;margin-bottom:var(--sp-4);text-transform:uppercase;}
-
-.xp-item{
-  border-top:3px solid var(--white);
-  padding:var(--sp-4) 0;
-  display:grid;grid-template-columns:200px 1fr;gap:var(--sp-4);
-}
-.inverted .xp-item{border-top:3px solid var(--white);}
-.xp-item:last-child{border-bottom:3px solid var(--white);}
-.xp-when{font-family:var(--font-mono);font-size:13px;text-transform:uppercase;}
-.xp-item h4{margin-bottom:var(--sp-1);}
-.xp-item ul{list-style:square;padding-left:20px;font-size:14px;}
-.xp-item li{margin-bottom:var(--sp-1);}
-
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);}
-label{
-  font-family:var(--font-head);font-weight:400;font-size:14px;
-  text-transform:uppercase;display:block;margin-bottom:4px;letter-spacing:1px;
-}
-input,textarea{
-  width:100%;
-  background:var(--sunken);color:var(--black);
-  border:3px solid var(--black);
-  font-family:var(--font-mono);font-size:15px;line-height:1.5;
-  padding:10px 12px;
-  margin-bottom:var(--sp-3);
-}
-input:hover,textarea:hover{background:#E8E8E8;}
-input:focus,textarea:focus{outline:none;border-width:5px;padding:8px 10px;}
-textarea{min-height:160px;resize:vertical;}
-.helper{font-size:12px;margin-top:-12px;margin-bottom:var(--sp-3);color:#444;}
-#form-note{
-  font-family:var(--font-mono);font-size:13px;
-  border:3px solid var(--success);color:var(--success);
-  padding:8px 12px;margin-top:var(--sp-3);display:none;
-}
-#form-note.error{border-color:var(--error);color:var(--error);}
-.contact-direct div{
-  border:3px solid var(--black);
-  padding:var(--sp-3);
-  margin-bottom:var(--sp-3);
-  font-family:var(--font-mono);font-size:14px;
-}
-.contact-direct b{
-  font-family:var(--font-head);font-weight:400;font-size:13px;
-  text-transform:uppercase;display:block;letter-spacing:1px;margin-bottom:2px;
-}
-
-footer{
-  background:var(--black);color:var(--white);
-  padding:var(--sp-5) 0;
-}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-3);}
-footer span{font-family:var(--font-mono);font-size:13px;text-transform:uppercase;}
-footer a{color:var(--white);}
-footer a:hover{background:var(--white);color:var(--black);}
-
-.strip{
-  border-bottom:5px solid var(--black);
-  overflow:hidden;white-space:nowrap;
-  font-family:var(--font-head);font-size:20px;text-transform:uppercase;
-  padding:10px 0;letter-spacing:2px;
-  background:var(--black);color:var(--white);
-}
-.strip-inner{display:inline-block;animation:scroll 30s linear infinite;}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
+@media(min-width:861px){#side-a{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
-  h1{font-size:44px;}h2{font-size:34px;}h3{font-size:26px;}
-  .about-grid,.contact-grid{grid-template-columns:1fr;}
-  .hero-grid{grid-template-columns:1fr;}
-  .photo-frame,.photo-caption{width:100%;max-width:300px;}
-  .xp-item{grid-template-columns:1fr;gap:var(--sp-2);}
-  .nav-links a{padding:14px 10px;font-size:11px;}
+  .hero-grid,.split,.postcard{grid-template-columns:1fr}
+  .arch{width:min(100%,300px);margin:0 auto}
+  .spec>div{grid-template-columns:1fr;gap:12px}
+  .postcard form{border-right:0;border-bottom:2px dashed var(--ink)}
+  .postcard form,.addr{padding:24px}
+  .tapes{grid-template-columns:1fr}
+  .links a{padding:4px 7px;font-size:14px}
+  nav .wrap{padding-top:8px;padding-bottom:8px}
+  nav{position:static}
+  section{padding:64px 0}
 }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-inner">
-    <a class="nav-logo" href="#top">PANTH.PATEL</a>
-    <div class="nav-links">
+  <div class="wrap">
+    <a class="logo" href="#top">Panth Patel</a>
+    <div class="links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
+      <button id="lamp" type="button">Lights off</button>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="role">AI, DATA ENGINEER & ANALYST / M.S. ARTIFICIAL INTELLIGENCE</span>
-        <h1>Panth<br>Patel</h1>
-        <p class="lede">
-          I build end-to-end intelligent systems and scalable data platforms. From <strong>multi-agent LLM architectures</strong> and <strong>RAG pipelines</strong> to <strong>real-time ELT streaming</strong> and <strong>advanced BI dashboards</strong>. 
-          Currently open to internships in Machine Learning, Data Engineering, and Analytics.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-primary btn-lg" href="#projects">View Projects</a>
-          <a class="btn btn-secondary btn-lg" href="#contact">Contact Me</a>
-          <a class="btn btn-ghost btn-md" href="https://github.com/Panth19" target="_blank" rel="noopener">github.com/Panth19 →</a>
-        </div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">Hello, I'm</p>
+      <h1>Panth<br>Patel</h1>
+      <p class="title">AI and machine learning engineer, and M.S. Artificial Intelligence student</p>
+      <p class="lede">I build AI that can see, listen and act: multimodal agents, fine-tuned LLMs, RAG pipelines and 3D perception, with the data and MLOps plumbing underneath.</p>
+      <div class="row">
+        <a class="btn primary" href="#projects">Play my projects</a>
+        <a class="btn" href="#contact">Write to me</a>
+        <a href="https://github.com/Panth19" target="_blank" rel="noopener">github.com/Panth19</a>
       </div>
-
-      <div>
-        <div class="photo-frame">
-          <div class="photo-placeholder">
-            <span class="initials">PP</span>
-            <span>[ ADD PROFILE.JPG<br>TO THIS FOLDER ]</span>
-          </div>
-          <img src="Photo.png" alt="Panth Patel — profile photo"
-               style="position:relative;z-index:1;"
-               onerror="this.style.display='none'">
-        </div>
-        <div class="photo-caption">FIG. 01 — PANTH PATEL</div>
-      </div>
+      <p class="facts">Joining Boeing in January 2027 as a Future Flight Operations Research Intern. Based in Germany. English C1, German A2.</p>
     </div>
-
-    <div class="hero-meta" style="margin-top:64px;">
-     
-      <span><span class="status-chip">Germany</span></span>
-      <span>EN: C1 / DE: A2</span>
+    <div class="arch">
+      <div class="sun" aria-hidden="true">PP</div>
+      <img src="Photo.png" alt="Portrait of Panth Patel" onerror="this.remove()">
     </div>
   </div>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </header>
 
-<div class="strip" aria-hidden="true">
-  <div class="strip-inner">
-    PYTHON ★ SQL ★ AIRFLOW ★ DBT ★ KAFKA ★ LLMS ★ RAG ★ LANGGRAPH ★ PYTORCH ★ FASTAPI ★ POWER BI ★ DOCKER ★ AWS ★ POSTGRESQL ★&nbsp;
-    PYTHON ★ SQL ★ AIRFLOW ★ DBT ★ KAFKA ★ LLMS ★ RAG ★ LANGGRAPH ★ PYTORCH ★ FASTAPI ★ POWER BI ★ DOCKER ★ AWS ★ POSTGRESQL ★&nbsp;
-  </div>
-</div>
-
 <section id="about">
-  <div class="wrap">
-    <div class="section-tag">01 — About</div>
-    <h2>Who I Am</h2>
-    <div class="about-grid">
-      <div>
-        <p>
-          I'm a Master's student in <strong>Artificial Intelligence</strong> at Brandenburgische
-          Technische Universität (BTU) with hands-on experience spanning Data Engineering, Analytics, and Machine Learning.
-        </p>
-        <p>
-          My work involves building the full lifecycle of data and AI applications: from real-time streaming pipelines with Kafka and scalable ELT platforms utilizing Airflow and dbt, to deploying fine-tuned LLMs and constructing state-machine orchestrated Agentic RAG workflows via LangGraph. 
-        </p>
-        <p>
-          Whether analyzing millions of retail rows for actionable business insights via Power BI and Tableau, or mitigating VRAM limits through PEFT/LoRA on open-source models, I am driven by creating robust, data-driven solutions.
-        </p>
+  <div class="wrap split">
+    <div>
+      <h2>Who I am</h2>
+      <p>I'm a Master's student in <strong>Artificial Intelligence</strong> at Brandenburg University of Technology (BTU) Cottbus, with experience in machine learning engineering and data analytics.</p>
+      <p>Lately I've been building multimodal agents that combine speech, vision and text, comparing 3D perception models on CAD parts, and taking open-source LLMs from fine-tuning to edge-style deployment.</p>
+      <p>Next up is Boeing, where my planned focus is ontologies and knowledge graphs for flight operations research.</p>
+    </div>
+    <div class="crt">
+      <div class="screen">
+        <div id="out" aria-live="polite">PANTH-OS ready.
+Type a command, or press a key below.
+Try: help</div>
+        <form class="prompt" id="term">
+          <span aria-hidden="true">&gt;</span>
+          <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">
+        </form>
       </div>
-      <div class="fact-block">
-        <div><b>Education</b>M.S. Artificial Intelligence<br>BTU · 2024–Present</div>
-        <div><b>Prior Degree</b>B.E. Computer Science<br>VTU Bangalore · 2018–2023</div>
-        <div><b>Location</b>Germany</div>
-        <div>
-          <b>Email</b>
-          <a href="mailto:panthcb@gmail.com">panthcb@gmail.com</a>
-        </div>
+      <div class="keys">
+        <button type="button" data-c="whoami">whoami</button>
+        <button type="button" data-c="stack">stack</button>
+        <button type="button" data-c="projects">projects</button>
+        <button type="button" data-c="hire">hire</button>
       </div>
     </div>
   </div>
@@ -408,287 +206,210 @@ footer a:hover{background:var(--white);color:var(--black);}
 
 <section id="skills">
   <div class="wrap">
-    <div class="section-tag">02 — Skills</div>
-    <h2>Technical Arsenal</h2>
-
-    <div class="skill-group">
-      <h4>Programming & Scripting</h4>
-      <div class="chips">
-        <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Bash</span>
-        <span class="chip">JavaScript</span><span class="chip">Git</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <h4>Data Engineering & Architecture</h4>
-      <div class="chips">
-        <span class="chip">Airflow</span><span class="chip">dbt</span><span class="chip">Apache Kafka</span>
-        <span class="chip">ELT Pipelines</span><span class="chip">Medallion Architecture</span><span class="chip">Star Schema</span>
-        <span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">FastAPI</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <h4>AI & Machine Learning</h4>
-      <div class="chips">
-        <span class="chip">LLMs</span><span class="chip">RAG Architectures</span><span class="chip">Agentic Systems</span>
-        <span class="chip">PEFT / LoRA</span><span class="chip">PyTorch</span><span class="chip">Hugging Face</span>
-        <span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">FAISS</span>
-      </div>
-    </div>
-    
-    <div class="skill-group">
-      <h4>Data Analytics & Visualization</h4>
-      <div class="chips">
-        <span class="chip">Pandas / NumPy</span><span class="chip">Power BI</span><span class="chip">Tableau</span>
-        <span class="chip">DAX</span><span class="chip">Cohort / RFM Analysis</span><span class="chip">Market Basket Analysis</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <h4>Tools & Deployment</h4>
-      <div class="chips">
-        <span class="chip">Docker / Docker Compose</span><span class="chip">Weights & Biases (W&B)</span><span class="chip">Streamlit</span>
-        <span class="chip">Astro CLI</span><span class="chip">Linux/WSL2</span><span class="chip">Jupyter</span>
-      </div>
-    </div>
+    <h2>What's in the toolbox</h2>
+    <div class="spec" id="spec"></div>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <div class="section-tag">03 — Projects</div>
-    <h2>Built &amp; Shipped</h2>
-    <div id="gh-status">[ SOURCE: PORTFOLIO HIGHLIGHTS ]</div>
-    <div class="proj-grid" id="proj-grid"></div>
-    <div style="margin-top:40px;">
-      <a class="btn btn-secondary btn-md" href="https://github.com/Panth19?tab=repositories" target="_blank" rel="noopener">All Repositories →</a>
-    </div>
+    <h2>The mixtape</h2>
+    <h3 class="side">Side A: featured</h3>
+    <div class="tapes" id="side-a"></div>
+    <h3 class="side">Side B: more tracks</h3>
+    <div class="tapes" id="side-b"></div>
+    <p style="margin-top:40px"><a class="btn" href="https://github.com/Panth19?tab=repositories" target="_blank" rel="noopener">See all repositories</a></p>
   </div>
 </section>
 
-<section id="experience" class="inverted">
+<section id="experience" class="night">
   <div class="wrap">
-    <div class="section-tag">04 — Experience</div>
-    <h2>Track Record</h2>
-
-    <div class="xp-item">
-      <div class="xp-when">Apr 2024 — Present</div>
-      <div>
-        <h4>M.S. in Artificial Intelligence — BTU</h4>
+    <h2>The road so far</h2>
+    <ol class="line">
+      <li>
+        <time>Starting January 2027</time>
+        <h3>Future Flight Operations Research Intern, Boeing</h3>
+        <ul><li>Planned focus: ontologies and knowledge graphs for structured knowledge representation in flight operations research.</li></ul>
+      </li>
+      <li>
+        <time>April 2024 to present</time>
+        <h3>M.S. in Artificial Intelligence, BTU Cottbus</h3>
+      </li>
+      <li>
+        <time>September 2023 to January 2024</time>
+        <h3>Machine Learning Engineer, Stealth AI Startup (Bangalore)</h3>
         <ul>
-          <li>Focus: Large Language Models, Multi-Agent Systems, Data Engineering, Scalable Pipelines, and Analytics.</li>
+          <li>Trained and evaluated Scikit-learn models, applying hyperparameter tuning to improve accuracy.</li>
+          <li>Developed Python and Pandas data pipelines to ensure data quality for model training.</li>
+          <li>Managed code versioning with GitHub and collaborated on design workflows for deployment.</li>
         </ul>
-      </div>
-    </div>
-
-    <div class="xp-item">
-      <div class="xp-when">Feb 2023 — Aug 2023</div>
-      <div>
-        <h4>Data Analyst Intern — YBI Foundation (Remote)</h4>
+      </li>
+<li>
+        <time>February 2023 to August 2023</time>
+        <h3>Data Analyst Intern, YBI Foundation (remote)</h3>
         <ul>
           <li>Analyzed 50k+ rows of structured data using Python and Pandas to identify usage patterns and improve data quality.</li>
           <li>Automated preprocessing and cleaning workflows, reducing repetitive manual analysis effort by an estimated 30%.</li>
-          <li>Created visual analytics reports with Matplotlib and Seaborn to communicate trends and anomalies to stakeholders.</li>
+          <li>Created visual reports with Matplotlib and Seaborn to communicate trends and anomalies to stakeholders.</li>
         </ul>
-      </div>
-    </div>
-
-    <div class="xp-item">
-      <div class="xp-when">Jul 2018 — Jun 2023</div>
-      <div>
-        <h4>B.E. in Computer Science &amp; Engineering — VTU Bangalore, India</h4>
-        <ul>
-          <li>Foundation in algorithms, software engineering, and database systems.</li>
-        </ul>
-      </div>
-    </div>
+      </li>
+      <li>
+        <time>July 2018 to June 2023</time>
+        <h3>B.E. in Computer Science and Engineering, Visvesvaraya Technological University</h3>
+        <ul><li>Foundation in algorithms, software engineering and database systems.</li></ul>
+      </li>
+        </ol>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <div class="section-tag">05 — Contact</div>
-    <h2>Reach Me</h2>
-    <div class="contact-grid">
-      <div>
-        <form id="contact-form">
-          <label for="cf-name">Your Name</label>
-          <input type="text" id="cf-name" name="name" required placeholder="JANE DOE">
-
-          <label for="cf-email">Your Email</label>
-          <input type="email" id="cf-email" name="email" required placeholder="JANE@EXAMPLE.COM">
-          <div class="helper">So I can reply to you directly.</div>
-
-          <label for="cf-subject">Subject</label>
-          <input type="text" id="cf-subject" name="subject" required placeholder="INTERNSHIP / PROJECT / HELLO">
-
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" required placeholder="WRITE YOUR MESSAGE..."></textarea>
-
-          <button type="submit" class="btn btn-primary btn-lg">Send Email →</button>
-          <div id="form-note"></div>
-        </form>
-      </div>
-      <div class="contact-direct">
-        <div>
-          <b>Email</b>
-          <a href="mailto:panthcb@gmail.com">panthcb@gmail.com</a>
-        </div>
-        <div><b>GitHub</b><a href="https://github.com/Panth19" target="_blank" rel="noopener">github.com/Panth19</a></div>
-        <div><b>LinkedIn</b><a href="https://linkedin.com/in/panthpatel1322" target="_blank" rel="noopener">linkedin.com/in/panthpatel1322</a></div>
-        <div><b>Location</b>Germany</div>
-        <div style="background:#000;color:#fff;border:3px solid #000;">
-          <b style="color:#fff;">Status</b>
-          ACTIVELY SEEKING INTERNSHIPS — AI / ML · DATA ENGINEERING · DATA ANALYTICS
-        </div>
+    <h2>Send a postcard</h2>
+    <div class="postcard">
+      <form id="contact-form">
+        <label for="cf-name">Your name</label>
+        <input type="text" id="cf-name" required autocomplete="name">
+        <label for="cf-email">Your email, so I can reply</label>
+        <input type="email" id="cf-email" required autocomplete="email">
+        <label for="cf-subject">Subject</label>
+        <input type="text" id="cf-subject" required>
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" required></textarea>
+        <button type="submit" class="btn primary">Send postcard</button>
+        <div id="form-note" role="status"></div>
+      </form>
+      <div class="addr">
+        <div class="stamp" aria-hidden="true">PP</div>
+        <p>Say hello about AI, robotics, knowledge graphs or anything you're building.</p>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:panthcb@gmail.com">panthcb@gmail.com</a></dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/Panth19" target="_blank" rel="noopener">github.com/Panth19</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/panthpatel1322" target="_blank" rel="noopener">linkedin.com/in/panthpatel1322</a></dd>
+          <dt>Location</dt><dd>Germany</dd>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 PANTH PATEL</span>
-    <span>BUILT WITH RAWBLOCK — NO SHADOWS. NO CORNERS. NO MERCY.</span>
-    <span><a href="#top">BACK TO TOP ↑</a></span>
-  </div>
+  <div class="wrap">© 2026 Panth Patel. Made with curiosity and four stripes. <a href="#top">Rewind to top</a></div>
 </footer>
 
 <script>
-// Project list restricted solely to those specified across the three resumes.
-const RESUME_REPOS = [
-  {
-    name: "Multilingual-Multi-Agent-Chat",
-    description: "Enterprise-grade multi-agent chat platform with real-time machine translation routing across closed and open-source models. Integrated RAG system processing PDF/TXT/MD with a FastAPI backend.",
-    language: "Python",
-    html_url: "https://github.com/Panth19/Multilingual-Chatbot.git",
-    homepage: null, featured: true
-  },
-  {
-    name: "Real-Time-Telecom-Streaming",
-    description: "Streaming pipeline using Apache Kafka and PostgreSQL. Achieved 1,000+ events/sec throughput with 100ms latency. Live dashboarding with Streamlit and dual deployment on local DB and Supabase.",
-    language: "Python",
-    html_url: "https://github.com/Panth19/Realtime-Telecom-Data-Pipeline-Kafka.git",
-    homepage: null, featured: true
-  },
-  {
-    name: "NYC-Taxi-Data-Platform",
-    description: "End-to-end ELT platform using Airflow, dbt, PostgreSQL, FastAPI, and Power BI. Processed millions of records into a Medallion Architecture with Star Schema modeling and Slack anomaly alerting.",
-    language: "SQL",
-    html_url: "https://github.com/Panth19/modern-data-stack-nyc-taxi-1.0-stable.git",
-    homepage: null, featured: true
-  },
-  {
-    name: "Containerized-ELT-Pipeline",
-    description: "Fully containerized ELT pipeline using Docker Compose, PostgreSQL, Airflow, and dbt. Implemented idempotent CSV ingestion and modular transformation models with type enforcement.",
-    language: "Python",
-    html_url: "https://github.com/Panth19/containerized-dbt-airflow-postgres-pipeline.git",
-    homepage: null
-  },
-  {
-    name: "eCommerce-Retail-Analytics",
-    description: "End-to-end analytics workflow on online retail data using PostgreSQL and Python. Cleaned 10.64M+ revenue data, performed RFM segmentation, cohort analysis, and built a Tableau dashboard.",
-    language: "SQL",
-    html_url: "https://github.com/Panth19/eCommerce-Retail-Analytics.git",
-    homepage: null
-  },
-  {
-    name: "Sales-Performance-Analytics",
-    description: "Designed a scalable star schema data model and developed interactive Power BI dashboards. Analyzed sales channels, regional distribution, and implemented complex DAX measures.",
-    language: "DAX",
-    html_url: "https://github.com/Panth19/Sales-Performance-Analytics.git",
-    homepage: null
-  },
-  {
-    name: "LLM-Fine-Tuning-Pipeline",
-    description: "Scalable pipelines to fine-tune sequence-to-sequence models using PyTorch and Hugging Face. Implemented PEFT/LoRA to reduce VRAM load and tracked experiments with Weights & Biases.",
-    language: "Python",
-    html_url: "https://github.com/Panth19/FineTuningLLMs.git",
-    homepage: null
-  },
-  {
-    name: "Agentic-RAG-LangGraph",
-    description: "Production-ready, self-correcting RAG system using LangGraph and FAISS. Built an intelligent error-recovery loop (Self-RAG) with automated BeautifulSoup web-scraping ingestion.",
-    language: "Python",
-    html_url: "https://github.com/Panth19/LangGraph-Agentic-RAG.git",
-    homepage: null
-  }
+const SKILLS = [
+  ['AI and machine learning', '--tomato', 'Deep Learning, Multimodal AI, Agentic AI, LLMs, RAG, Fine-Tuning (PEFT / LoRA), Model Evaluation'],
+  ['Perception and 3D', '--teal', 'Computer Vision (OpenCV), Point Cloud Deep Learning, Mesh Processing'],
+  ['Programming', '--mustard', 'Python, SQL, TypeScript, Bash'],
+  ['Tools and MLOps', '--orange', 'PyTorch, TensorFlow, Scikit-learn, Hugging Face, LangGraph, FastAPI, Docker, MLflow, AWS, Linux, ONNX, NVIDIA Jetson, Git'],
+  ['Data and analytics', '--mustard', 'Airflow, dbt, Apache Kafka, PostgreSQL, Power BI, Tableau'],
+  ['Certification', '--teal', 'SAP Generative AI Certification']
 ];
+document.getElementById('spec').innerHTML = SKILLS.map(([n,c,list]) =>
+  `<div style="--c:var(${c})"><h3>${n}</h3><div class="tags">${list.split(', ').map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
 
-function renderRepos(repos){
-  const grid = document.getElementById('proj-grid');
-  grid.innerHTML = '';
-  repos.forEach(r => {
-    const card = document.createElement('article');
-    card.className = 'card' + (r.featured ? ' featured' : '');
-    card.innerHTML =
-      '<div class="lang"><span>' + (r.language || 'CODE') + '</span>' +
-      (r.featured ? '<span>★ FEATURED</span>' : '') + '</div>' +
-      '<h3>' + r.name.replace(/-/g,' ') + '</h3>' +
-      '<p>' + r.description + '</p>' +
-      '<div class="card-links">' +
-        '<a href="' + r.html_url + '" target="_blank" rel="noopener">Code</a>' +
-        (r.homepage ? '<a class="live" href="' + r.homepage + '" target="_blank" rel="noopener">Live Demo</a>' : '') +
-      '</div>';
-    grid.appendChild(card);
-  });
+const gh = 'https://github.com/Panth19/';
+const A = [
+  ['Multimodal Agentic AI for Automotive HMI','Python, LangGraph, Whisper, MCP, A2A','','Combines speech, vision and text for context-aware dialogue and simulated vehicle control. Streaming FastAPI backend with safety guardrails, tested over 100+ multi-turn interactions.'],
+  ['CAD Component Recognition','PyTorch, trimesh, geometric deep learning','','Compared PointNet-style, depth-view and fusion models on 540 synthetic 3D parts in 9 classes: 94.1% for the neural approach against 98.7% for a Random Forest, with a failure found on rotated parts.'],
+  ['LLM Evaluation and Edge MLOps','Hugging Face, MLflow, ONNX, Jetson','','Fine-tuned and evaluated open-source LLMs for automotive question answering, including hallucination tests, then optimized them with ONNX and quantization for edge-style deployment.'],
+  ['RAG Workflow Orchestrator','LangGraph, Pinecone, FastAPI, Docker, AWS','','Retrieval and agentic tool-calling workflows over 100 unstructured documents and pages, with ingestion, chunking, indexing and retrieval-quality evaluation.']
+];
+const B = [
+  ['LLM Fine-Tuning Pipeline','PyTorch, PEFT / LoRA, Weights & Biases','FineTuningLLMs','PEFT/LoRA pipelines for CodeT5 and Gemma-2 with training-loss and validation monitoring.'],
+  ['Multilingual Multi-Agent Chat','Python','Multilingual-Chatbot','Enterprise-grade multi-agent chat platform with real-time machine translation routing across closed and open-source models. Integrated RAG system processing PDF, TXT and MD files with a FastAPI backend.'],
+  ['Real-Time Telecom Streaming','Python','Realtime-Telecom-Data-Pipeline-Kafka','Streaming pipeline using Apache Kafka and PostgreSQL. Achieved 1,000+ events/sec throughput with 100ms latency. Live Streamlit dashboard and dual deployment on local DB and Supabase.'],
+  ['NYC Taxi Data Platform','SQL','modern-data-stack-nyc-taxi-1.0-stable','End-to-end ELT platform using Airflow, dbt, PostgreSQL, FastAPI and Power BI. Processed millions of records into a Medallion Architecture with Star Schema modeling and Slack anomaly alerts.'],
+  ['Containerized ELT Pipeline','Python','containerized-dbt-airflow-postgres-pipeline','Fully containerized ELT pipeline using Docker Compose, PostgreSQL, Airflow and dbt, with idempotent CSV ingestion and modular, type-enforced transformation models.'],
+  ['eCommerce Retail Analytics','SQL','eCommerce-Retail-Analytics','End-to-end analytics on online retail data with PostgreSQL and Python. Cleaned 10.64M+ revenue data, ran RFM segmentation and cohort analysis, and built a Tableau dashboard.'],
+  ['Sales Performance Analytics','DAX','Sales-Performance-Analytics','Scalable star schema data model and interactive Power BI dashboards analyzing sales channels and regional distribution with complex DAX measures.'],
+  ['Agentic RAG with LangGraph','Python','LangGraph-Agentic-RAG','Self-correcting RAG system using LangGraph and FAISS, with an error-recovery loop (Self-RAG) and automated BeautifulSoup web-scraping ingestion.']
+];
+const COLORS = ['#E0532F','#F0AE2E','#4FA8A0','#EC8231'];
+function tapes(id, list, offset){
+  document.getElementById(id).innerHTML = list.map(([name,lang,repo,desc],i) => `
+    <article class="tape">
+      <div class="shell" style="--c:${COLORS[(i+offset)%4]}" aria-hidden="false">
+        <div class="label"><h3>${name}</h3><small>${lang}</small></div>
+        <div class="window" aria-hidden="true"><span class="reel"></span><span class="film"></span><span class="reel"></span></div>
+        <div class="foot" aria-hidden="true"></div>
+      </div>
+      <p>${desc}</p>
+      ${repo ? `<a href="${gh}${repo}.git" target="_blank" rel="noopener" aria-label="View code for ${name}">View code</a>` : ''}
+    </article>`).join('');
 }
+tapes('side-a', A, 0);
+tapes('side-b', B, 3);
 
-// Render strictly the projects mentioned in the resumes.
-renderRepos(RESUME_REPOS);
+/* terminal */
+const out = document.getElementById('out');
+const COMMANDS = {
+  help: 'Commands: whoami, stack, projects, hire, lights, clear',
+  whoami: 'Panth Patel. M.S. Artificial Intelligence at BTU.\nBuilds agents, LLM systems and 3D perception.',
+  stack: 'Python, PyTorch, Hugging Face, LangGraph,\nOpenCV, FastAPI, Docker, MLflow, ONNX, AWS.',
+  projects: A.concat(B).map((p,i)=>(i+1)+'. '+p[0]).join('\n'),
+  hire: 'Good choice. Joining Boeing in January 2027,\nand always happy to talk AI and robotics.\nMail: panthcb@gmail.com'
+};
+function run(raw){
+  const c = raw.trim().toLowerCase();
+  if(!c) return;
+  if(c === 'clear'){ out.textContent = ''; return; }
+  if(c === 'lights') toggle();
+  const you = document.createElement('div');
+  you.className = 'you'; you.textContent = '> ' + raw;
+  const res = document.createElement('div');
+  res.textContent = c === 'lights' ? 'Flick.' : Object.hasOwn(COMMANDS,c) ? COMMANDS[c] : 'Unknown command. Type help.';
+  out.append(you, res);
+  out.scrollTop = out.scrollHeight;
+}
+document.getElementById('term').addEventListener('submit', e => {
+  e.preventDefault();
+  const i = document.getElementById('cmd'); run(i.value); i.value = '';
+});
+document.querySelectorAll('.keys button').forEach(b => b.onclick = () => run(b.dataset.c));
 
+/* lights */
+const root = document.documentElement, lamp = document.getElementById('lamp');
+function setTheme(t){ root.dataset.theme = t; lamp.textContent = t === 'dark' ? 'Lights on' : 'Lights off'; }
+function toggle(){
+  const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(t); try{ localStorage.setItem('theme', t); }catch(e){}
+}
+let saved; try{ saved = localStorage.getItem('theme'); }catch(e){}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+lamp.onclick = toggle;
+
+/* contact */
 const CONTACT_EMAIL = 'panthcb@gmail.com';
-
 document.getElementById('contact-form').addEventListener('submit', function(e){
   e.preventDefault();
-  const name    = document.getElementById('cf-name').value.trim();
-  const email   = document.getElementById('cf-email').value.trim();
-  const subject = document.getElementById('cf-subject').value.trim();
-  const message = document.getElementById('cf-message').value.trim();
-  const note    = document.getElementById('form-note');
-  const btn     = this.querySelector('button[type=submit]');
-
+  const val = id => document.getElementById(id).value.trim();
+  const name = val('cf-name'), email = val('cf-email'), subject = val('cf-subject'), message = val('cf-message');
+  const note = document.getElementById('form-note');
+  const btn = this.querySelector('button[type=submit]');
   btn.disabled = true;
-  btn.textContent = 'SENDING...';
+  btn.textContent = 'Sending…';
   note.className = '';
   note.style.display = 'block';
-  note.textContent = '> TRANSMITTING...';
-
+  note.textContent = 'Your postcard is on its way…';
   fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
-      name: name,
-      email: email,
-      _replyto: email,
-      _subject: '[PORTFOLIO] ' + subject,
-      message: message,
-      _template: 'box',
-      _captcha: 'false'
-    })
+    body: JSON.stringify({ name, email, _replyto: email, _subject: '[PORTFOLIO] ' + subject, message, _template: 'box', _captcha: 'false' })
   })
   .then(r => r.json())
-  .then(data => {
-    if (data.success === 'true' || data.success === true) {
-      note.textContent = '\u2713 MESSAGE SENT. I WILL GET BACK TO YOU SOON.';
-      document.getElementById('contact-form').reset();
-    } else {
-      throw new Error('rejected');
-    }
+  .then(d => {
+    if(d.success !== 'true' && d.success !== true) throw new Error('rejected');
+    note.textContent = 'Postcard sent. I will get back to you soon.';
+    this.reset();
   })
   .catch(() => {
     note.className = 'error';
-    note.textContent = '! DIRECT SEND FAILED \u2014 OPENING YOUR EMAIL APP INSTEAD.';
+    note.textContent = 'Direct send failed, so your email app is opening instead.';
     const body = message + '\n\n---\nFrom: ' + name + '\nReply-to: ' + email;
-    window.location.href = 'mailto:' + CONTACT_EMAIL
-      + '?subject=' + encodeURIComponent('[PORTFOLIO] ' + subject)
-      + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[PORTFOLIO] ' + subject) + '&body=' + encodeURIComponent(body);
   })
-  .finally(() => {
-    btn.disabled = false;
-    btn.textContent = 'SEND EMAIL \u2192';
-  });
+  .finally(() => { btn.disabled = false; btn.textContent = 'Send postcard'; });
 });
 </script>
 </body>
