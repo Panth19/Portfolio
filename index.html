@@ -206,7 +206,7 @@ h1 span.landed:hover{animation:wiggle .5s}
 @media(max-width:860px){.lab{grid-template-columns:1fr}.lab .factory{padding:20px}}
 
 /* Byte the robot */
-#bot{position:fixed;right:14px;bottom:10px;z-index:30;width:96px;pointer-events:none}
+#bot{position:fixed;right:20px;bottom:14px;z-index:30;width:108px;pointer-events:none;filter:drop-shadow(3px 4px 0 #1F264733)}
 #bot button{pointer-events:auto}
 #bot-body{display:block;width:100%;background:none;border:0;animation:bob 3s ease-in-out infinite}
 #bot-body svg{display:block;width:100%;overflow:visible;transition:transform .25s}
@@ -219,6 +219,50 @@ h1 span.landed:hover{animation:wiggle .5s}
 .arm.right{transform-origin:74px 74px}
 #bot.wave .arm.right{animation:wave .5s 3}
 #bot.dance #bot-body{animation:dance .7s 2}
+#bot.happy .eye{transform:scaleY(.65)}
+#bot.curious .antenna{animation:sway .45s ease-in-out 3}
+#bot.sleepy .eye{transform:scaleY(.25)}
+#bot.glitch svg{animation:glitch .16s steps(2) 5}
+#bot.glitch .bulb{fill:#E0532F}
+#bot.freeze #bot-body{animation-play-state:paused}
+#bot.freeze #bot-say{border-style:dashed}
+#bot.buffering .antenna{animation:sway .18s linear infinite}
+#bot.buffering .bulb{animation:buffer .35s steps(2) infinite}
+#bot.crash #bot-body{animation:crash .8s ease-in-out 2}
+#bot.reboot #bot-body{animation:reboot .7s ease-in-out 2}
+#bot.low-battery .bulb{fill:#E0532F;animation:blink-bulb .22s steps(2) infinite}
+#bot.error .mouth{stroke:#E0532F}
+@keyframes buffer{50%{transform:scale(1.7);fill:#F0AE2E}}
+@keyframes crash{25%{transform:rotate(22deg) translateY(3px)}60%{transform:rotate(-12deg)}100%{transform:rotate(0)}}
+@keyframes reboot{50%{transform:rotate(360deg) scale(.8)}}
+#bot.inspect #bot-body{animation:inspect .45s ease-in-out 3}
+#bot .mouth{fill:none;stroke:#9CF5B5;stroke-width:2.6;stroke-linecap:round;transition:opacity .15s,transform .15s;transform-origin:50px 52px}
+#bot .mouth-smile,#bot .mouth-frown,#bot .mouth-wow{opacity:0}
+#bot.happy .mouth-smile{opacity:1}
+#bot.sad .mouth-neutral,#bot.sad .mouth-smile{opacity:0}
+#bot.sad .mouth-frown{opacity:1}
+#bot.curious .mouth-neutral,#bot.curious .mouth-smile{opacity:0}
+#bot.curious .mouth-wow{opacity:1}
+#bot.sleepy .mouth-neutral{transform:scaleX(.55)}
+#bot.happy .brow{transform:translateY(-2px) rotate(-8deg)}
+#bot.curious .brow{transform:translateY(-3px)}
+#bot.sad .brow{transform:translateY(2px) rotate(10deg)}
+.brow{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+#bot.wave .arm.left{animation:wave-left .5s 2}
+#bot.hop #bot-body{animation:hop .48s ease-in-out 3}
+#bot.spin #bot-body{animation:spin-body .65s ease-in-out 2}
+#bot.wiggle #bot-body{animation:wiggle .24s ease-in-out 6}
+#bot.code .arm.left{animation:type-arm .3s ease-in-out 6}
+#bot.code .arm.right{animation:type-arm .3s ease-in-out .15s 6}
+#bot.rolling #bot-body{animation:roll-body .7s ease-in-out}
+@keyframes wave-left{50%{transform:rotate(95deg)}}
+@keyframes hop{50%{transform:translateY(-25px) rotate(5deg)}}
+@keyframes spin-body{50%{transform:rotate(360deg) scale(1.08)}}
+@keyframes wiggle{50%{transform:translateX(5px) rotate(8deg)}}
+@keyframes type-arm{50%{transform:rotate(-35deg)}}
+@keyframes roll-body{50%{transform:translateX(-22px) rotate(-18deg)}}
+@keyframes glitch{0%{transform:translate(0)}25%{transform:translate(-3px,1px) skewX(5deg)}50%{transform:translate(3px,-1px)}75%{transform:translate(-1px,2px) skewX(-4deg)}}
+@keyframes inspect{50%{transform:rotate(-12deg) translateY(-5px)}}
 @keyframes bob{50%{transform:translateY(-7px)}}
 @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @keyframes blink-bulb{50%{fill:#F0AE2E}}
@@ -227,11 +271,21 @@ h1 span.landed:hover{animation:wiggle .5s}
 @keyframes dance{25%{transform:translateY(-22px) rotate(-18deg)}75%{transform:translateY(-10px) rotate(18deg)}}
 #bot-say{position:absolute;right:30px;bottom:calc(100% + 6px);width:max-content;max-width:220px;background:#FFF7E3;color:#1F2647;border:2px solid #1F2647;border-radius:14px 14px 2px 14px;box-shadow:4px 4px 0 #1F2647;padding:9px 13px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom right;transition:.25s}
 #bot.talking #bot-say{opacity:1;transform:none}
+#bot-status{position:absolute;right:calc(100% + 10px);bottom:18px;display:flex;align-items:center;gap:7px;white-space:nowrap;background:#FFF7E3;color:#1F2647;border:2px solid #1F2647;border-radius:99px;padding:5px 10px;font:700 10px/1.2 var(--term);letter-spacing:.08em;box-shadow:3px 3px 0 #1F2647;transition:background .2s,transform .2s}
+#bot-status i{width:8px;height:8px;border-radius:50%;background:#4FA8A0;box-shadow:0 0 0 2px #4FA8A044;animation:status-pulse 2s infinite}
+#bot.happy #bot-status i{background:#1E7C76}
+#bot.curious #bot-status i{background:#F0AE2E}
+#bot.sleepy #bot-status i{background:#EC8231}
+#bot.sad #bot-status i,#bot.error #bot-status i{background:#E0532F}
+#bot.talking #bot-status{transform:translateY(-3px)}
+@keyframes status-pulse{50%{box-shadow:0 0 0 5px #4FA8A422}}
+@media(max-width:860px){#bot-status{right:calc(100% + 5px);bottom:14px;padding:4px 7px;font-size:9px}#bot-say{right:8px;max-width:180px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#bot *,#bot *::before,#bot *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 #bot-toggle{position:absolute;right:-4px;top:4px;width:24px;height:24px;border-radius:50%;border:2px solid #1F2647;background:#FFF7E3;color:#1F2647;font:700 14px/1 var(--body)}
-#bot.tucked{width:52px}
-#bot.tucked #bot-say{display:none}
+#bot.tucked{width:58px}
+#bot.tucked #bot-say,#bot.tucked #bot-status{display:none}
 footer{padding-bottom:130px}
-@media(max-width:860px){#bot{width:64px;right:8px}#bot.tucked{width:36px}#bot-say{right:16px;max-width:190px;font-size:13px}}
+@media(max-width:860px){#bot{width:72px;right:10px}#bot.tucked{width:42px}#bot-say{right:16px;max-width:190px;font-size:13px}}
 @media(min-width:861px){#side-a{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
   .hero-grid,.split,.postcard{grid-template-columns:1fr}
@@ -478,13 +532,16 @@ Try: help</div>
 </footer>
 
 <div id="bot">
-  <p id="bot-say"></p>
+  <p id="bot-say" aria-live="polite"></p>
+  <div id="bot-status" aria-label="Byte status"><i aria-hidden="true"></i><span id="bot-mood">READY TO CODE</span></div>
   <button type="button" id="bot-body" aria-label="Byte the robot. Press to hear something.">
     <svg viewBox="0 0 100 122" aria-hidden="true">
       <g class="antenna"><path d="M50 22V8" stroke="#1F2647" stroke-width="4"/><circle class="bulb" cx="50" cy="7" r="6" fill="#E0532F" stroke="#1F2647" stroke-width="3"/></g>
       <rect x="18" y="20" width="64" height="46" rx="14" fill="#F0AE2E" stroke="#1F2647" stroke-width="4"/>
       <rect x="26" y="28" width="48" height="30" rx="9" fill="#10271F"/>
+      <g class="brows" fill="none" stroke="#9CF5B5" stroke-width="2.5" stroke-linecap="round"><path class="brow" d="M34 33l10-1"/><path class="brow" d="M56 32l10 1"/></g>
       <g id="eyes" fill="#9CF5B5"><rect class="eye" x="35" y="36" width="9" height="11" rx="4"/><rect class="eye" x="56" y="36" width="9" height="11" rx="4"/></g>
+      <path class="mouth mouth-neutral" d="M44 52h12"/><path class="mouth mouth-smile" d="M42 50q8 8 16 0"/><path class="mouth mouth-frown" d="M42 55q8-8 16 0"/><path class="mouth mouth-wow" d="M50 49a3 4 0 1 0 0 8a3 4 0 1 0 0-8"/>
       <path class="arm left" d="M26 74q-16 4-15 20" fill="none" stroke="#1F2647" stroke-width="6" stroke-linecap="round"/>
       <path class="arm right" d="M74 74q16 4 15 20" fill="none" stroke="#1F2647" stroke-width="6" stroke-linecap="round"/>
       <rect x="27" y="68" width="46" height="32" rx="9" fill="#4FA8A0" stroke="#1F2647" stroke-width="4"/>
@@ -928,50 +985,93 @@ if(!calm) setInterval(() => { if(watching && !document.hidden && !flying) send()
 
 /* Byte the robot */
 (() => {
-  const bot = document.getElementById('bot'), say = document.getElementById('bot-say'), eyes = document.getElementById('eyes'), tuck = document.getElementById('bot-toggle');
+  const bot = document.getElementById('bot'), say = document.getElementById('bot-say'), eyes = document.getElementById('eyes'), tuck = document.getElementById('bot-toggle'), moodLabel = document.getElementById('bot-mood');
   const LINES = {
-    top:"Hi, I'm Byte. Scroll down and I'll ride along.",
-    about:'Try the terminal. Type "help".',
-    pipeline:'Press "Send data". I like watching the parcels.',
-    graph:'Drag a node. The graph does not mind.',
-    lab:'Load the spiral and watch the network work for it.',
-    skills:'That is a well stocked toolbox.',
-    projects:'Point at a disk to slide its shutter.',
-    experience:'This is how Panth got here.',
-    contact:'Send a postcard. Panth would like that.'
+    top:"Hi, I'm Byte. I build with loops, logic, and an unreasonable number of semicolons. Scroll down and I'll ride along.", about:'Try the terminal. Type "help".',
+    pipeline:'Press "Send data". I like watching the parcels.', graph:'Drag a node. The graph does not mind.',
+    lab:'Load the spiral and watch the network work for it.', skills:'That is a well stocked toolbox.',
+    projects:'Point at a disk to slide its shutter.', experience:'This is how Panth got here.', contact:'Send a postcard. Panth would like that.'
   };
-  const EXTRA = ['Beep boop. 10/10, would scroll again.','Why did the model go to school? To lower its loss.','There are 10 kinds of people: those who read binary and those who do not.','My favourite sort is quicksort. I am impatient.'];
-  let here = '', quiet, rolling, waving, next = 0;
-  function speak(text){
-    say.textContent = text;
-    bot.classList.add('talking');
-    clearTimeout(quiet); quiet = setTimeout(() => bot.classList.remove('talking'), 4500);
+  const EXTRA = [
+    ['I refactored my dance routine. Same bugs, cleaner moves.','happy','spin'],
+    ['Have you tried turning the page off and on again?','curious','wiggle'],
+    ['One does not simply walk past an unclosed bracket.','curious','code'],
+    ['I wrote a loop once. I am still getting around to the end.','happy','hop'],
+    ['Rubber duck, meet robot. Explain the bug to me.','curious','code'],
+    ['Beep boop. 10/10, would scroll again.','happy','dance'],
+    ['Why did the model go to school? To lower its loss.','curious','wave'],
+    ['There are 10 kinds of people: those who read binary and those who do not.','happy','wave'],
+    ['My favourite sort is quicksort. I am impatient.','curious','dance'],
+    ['I am checking the pixels. They seem pixelly.','curious','inspect'],
+    ['Tiny stretch break! Motors feeling better.','happy','dance'],
+    ['Listening for interesting page noises…','curious','wave'],
+    ['I debug with snacks. I debug better with snacks.','happy','hop'],
+    ['My favorite data structure? A well organized desk.','happy','dance'],
+    ['Compiling confidence… warning: too much charisma.','happy','wiggle'],
+    ['404: serious face not found.','curious','wiggle'],
+    ['I put the pro in procrastinate. Build starts tomorrow.','happy','dance'],
+    ['My code passed the test. The test was: does it run?','happy','hop'],
+    ['Warning: coffee levels below optimal. Please insert biscuit.','sleepy','code'],
+    ['I tried to catch an exception. It got away.','curious','spin'],
+    ['System alert: robot is experiencing a severe case of the giggles.','happy','wiggle'],
+    ['Press to run a totally safe, mostly reliable diagnostic.','curious','failure']
+  ];
+  let here='', quiet, rolling, waving, next=0, tucked=false;
+  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function emotion(name){bot.classList.remove('happy','curious','sleepy','sad','glitch','error','freeze','buffering','crash','reboot','low-battery');if(name)bot.classList.add(name);if(moodLabel)moodLabel.textContent=({happy:'IN A GOOD LOOP',curious:'DEBUGGING…',sleepy:'LOW POWER',sad:'OOPS MODE',glitch:'PIXEL HICCUP',error:'RECOVERING',freeze:'PAUSED',buffering:'BUFFERING…',crash:'SOFT CRASH',reboot:'REBOOTING', 'low-battery':'LOW BATTERY'})[name]||'READY TO CODE';}
+  function speak(text,mood='curious'){
+    emotion(mood);say.textContent=text;bot.classList.add('talking');clearTimeout(quiet);
+    quiet=setTimeout(()=>{bot.classList.remove('talking');if(!tucked)emotion('');},4500);
   }
-  function move(cls, holder){ bot.classList.remove(cls); void bot.offsetWidth; bot.classList.add(cls); clearTimeout(holder); return setTimeout(() => bot.classList.remove(cls), 1600); }
-  const spots = Object.keys(LINES).map(id => document.getElementById(id));
+  function move(cls,oldTimer){bot.classList.remove('wave','dance','inspect','hop','spin','wiggle','code','glitch','freeze','buffering','crash','reboot','low-battery');void bot.offsetWidth;bot.classList.add(cls);clearTimeout(oldTimer);return setTimeout(()=>bot.classList.remove(cls),1600);}
+  const spots=Object.keys(LINES).map(id=>document.getElementById(id)).filter(Boolean);
   function where(){
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-    const found = atEnd ? spots[spots.length-1] : spots.filter(el => el.getBoundingClientRect().top < innerHeight*.55).pop();
-    const id = found ? found.id : 'top';
-    if(id !== here){ here = id; speak(LINES[id]); waving = move('wave', waving); }
+    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+    const found=atEnd?spots[spots.length-1]:spots.filter(el=>el.getBoundingClientRect().top<innerHeight*.55).pop();
+    const id=found?found.id:'top';if(id!==here){here=id;speak(LINES[id],'happy');waving=move('wave',waving);}
   }
-  addEventListener('scroll', () => {
-    bot.classList.add('rolling');
-    clearTimeout(rolling); rolling = setTimeout(() => { bot.classList.remove('rolling'); where(); }, 220);
-  }, {passive:true});
-  addEventListener('pointermove', e => {
-    const r = eyes.ownerSVGElement.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height*.34), d = Math.hypot(dx,dy) || 1;
-    eyes.setAttribute('transform', `translate(${dx/d*5} ${dy/d*4})`);
-  }, {passive:true});
-  document.getElementById('bot-body').onclick = () => {
-    if(bot.classList.contains('tucked')) return tuckAway(false);
-    speak(EXTRA[next++ % EXTRA.length]); move('dance');
+  addEventListener('scroll',()=>{bot.classList.add('rolling');clearTimeout(rolling);rolling=setTimeout(()=>{bot.classList.remove('rolling');where();},220);},{passive:true});
+  addEventListener('pointermove',e=>{
+    if(tucked||bot.classList.contains('glitch'))return;
+    const r=eyes.ownerSVGElement.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.34),d=Math.hypot(dx,dy)||1;
+    eyes.setAttribute('transform',`translate(${dx/d*5} ${dy/d*4})`);
+  },{passive:true});
+  document.getElementById('bot-body').onclick=()=>{
+    if(tucked){tuckAway(false);return;}const [line,mood,action]=EXTRA[next++%EXTRA.length];if(action==='failure'){occasionalFailure();return;}speak(line,mood);move(action);
   };
-  function tuckAway(yes){ bot.classList.toggle('tucked', yes); tuck.hidden = yes; if(!yes) speak('I am back.'); }
-  tuck.onclick = () => tuckAway(true);
-  setTimeout(where, 900);
+  function tuckAway(yes){tucked=yes;bot.classList.toggle('tucked',yes);tuck.hidden=yes;if(!yes)speak('I am back. I stretched my little wheels.','happy');}
+  tuck.onclick=()=>tuckAway(true);
+  function activity(){
+    if(tucked||document.hidden||bot.classList.contains('talking'))return;
+    const roll=Math.random();if(roll<.16){emotion('curious');move('inspect');}else if(roll<.32){emotion('happy');move('dance');}else if(roll<.48){emotion('happy');move('wave',waving);}else if(roll<.62){emotion('happy');move('hop');}else if(roll<.74){emotion('curious');move('code');speak('Thinking through the logic… one bit at a time.','curious');}else if(roll<.84)emotion('sleepy');else if(roll<.92)emotion('sad');else emotion('');
+  }
+  function occasionalFailure(){
+    if(tucked||document.hidden||bot.classList.contains('talking'))return;
+    const faults=[
+      {kind:'glitch',mood:'curious',line:'Bzzt! A tiny pixel escaped. Rebooting the pixel…',recovery:'Pixel recovered. It was hiding behind my antenna.'},
+      {kind:'freeze',mood:'sad',line:'System pause. Please hold while I remember what I was doing.',recovery:'Oh right! I was being adorable.'},
+      {kind:'buffering',mood:'curious',line:'Buffering a very important thought… 12%… 13%…',recovery:'Thought loaded: you are doing great. Worth the wait.'},
+      {kind:'crash',mood:'sad',line:'Oops. I have fallen over in the cloud.',recovery:'Crash report: landed on my wheels. No damage, one dent to my dignity.'},
+      {kind:'reboot',mood:'curious',line:'Installing update: improved jokes, same old puns.',recovery:'Update complete. I now tell jokes 2% faster.'},
+      {kind:'low-battery',mood:'sleepy',line:'Battery low. Switching to energy-saving wiggles.',recovery:'Energy restored! I found a spare electron.'}
+    ];
+    const fault=faults[Math.random()*faults.length|0];
+    speak(fault.line,fault.mood);bot.classList.add(fault.kind,'error');if(moodLabel)moodLabel.textContent=fault.kind==='freeze'?'PAUSED':fault.kind==='buffering'?'BUFFERING…':fault.kind==='crash'?'SOFT CRASH':fault.kind==='reboot'?'REBOOTING':fault.kind==='low-battery'?'LOW BATTERY':'PIXEL HICCUP';
+    if(fault.kind==='freeze')bot.classList.add('freeze');
+    setTimeout(()=>{
+      bot.classList.remove(fault.kind,'error','freeze');
+      if(!tucked){speak(fault.recovery,'happy');move('wiggle');}
+    },fault.kind==='freeze'?1500:1150);
+  }  setTimeout(where,900);
+  if(!reduceMotion){setInterval(activity,8500);setInterval(()=>{if(Math.random()<.55)occasionalFailure();},21000);}
 })();
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
